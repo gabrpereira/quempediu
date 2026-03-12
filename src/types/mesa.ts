@@ -2,6 +2,7 @@ export interface Item {
   id: string;
   nome: string;
   valor: number;
+  quantidade: number;
   pessoa_id: string;
 }
 
