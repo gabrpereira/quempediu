@@ -81,6 +81,7 @@ export type Database = {
           id: string
           mesa_id: string
           nome: string
+          user_id: string | null
         }
         Insert: {
           cor?: string
@@ -89,6 +90,7 @@ export type Database = {
           id?: string
           mesa_id: string
           nome: string
+          user_id?: string | null
         }
         Update: {
           cor?: string
@@ -97,6 +99,7 @@ export type Database = {
           id?: string
           mesa_id?: string
           nome?: string
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -107,6 +110,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
       }
     }
     Views: {
