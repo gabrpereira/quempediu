@@ -14,6 +14,7 @@ export interface Pessoa {
 
 export interface Mesa {
   id: string;
+  codigo: string;
   nome: string;
   emoji: string;
   pessoas: Pessoa[];
