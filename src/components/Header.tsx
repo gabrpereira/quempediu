@@ -11,7 +11,7 @@ const Header = ({ title }: { title?: string }) => {
   const { user, profile, signOut } = useAuth();
 
   return (
-    <header className="sticky top-0 z-50 bg-dark px-4 py-3 flex items-center gap-3 shadow-lg">
+    <header className="sticky top-0 z-50 bg-primary px-4 py-3 flex items-center gap-3 shadow-lg">
       {!isHome && (
         <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="text-dark-foreground hover:bg-dark/80">
           <ArrowLeft className="h-5 w-5" />
