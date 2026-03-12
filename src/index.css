@@ -105,3 +105,11 @@
     font-family: 'DM Sans', sans-serif;
   }
 }
+
+/* Hide scrollbar */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
