@@ -1,0 +1,46 @@
+export interface Item {
+  id: string;
+  nome: string;
+  valor: number;
+}
+
+export interface Pessoa {
+  id: string;
+  nome: string;
+  emoji: string;
+  cor: string;
+  itens: Item[];
+}
+
+export interface Mesa {
+  id: string;
+  nome: string;
+  emoji: string;
+  pessoas: Pessoa[];
+  criadoEm: string;
+}
+
+export const EMOJIS_MESA = ['🍕', '🍔', '🍺', '🥗', '🍣', '🌮', '🍝', '☕', '🥩', '🍻'];
+export const EMOJIS_PESSOA = ['🧑', '👩', '🧔', '👧', '👨', '👩‍🦱', '🧑‍🦰', '👴', '👵', '🧒'];
+export const CORES_AVATAR = [
+  'hsl(22 80% 90%)',
+  'hsl(152 60% 90%)',
+  'hsl(220 60% 90%)',
+  'hsl(280 60% 90%)',
+  'hsl(45 80% 90%)',
+  'hsl(0 60% 90%)',
+  'hsl(180 60% 90%)',
+  'hsl(310 60% 90%)',
+];
+
+export function gerarId(): string {
+  return Math.random().toString(36).substring(2, 10);
+}
+
+export function totalPessoa(pessoa: Pessoa): number {
+  return pessoa.itens.reduce((acc, item) => acc + item.valor, 0);
+}
+
+export function totalMesa(mesa: Mesa): number {
+  return mesa.pessoas.reduce((acc, p) => acc + totalPessoa(p), 0);
+}
