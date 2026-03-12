@@ -38,6 +38,15 @@ export function gerarId(): string {
   return Math.random().toString(36).substring(2, 10);
 }
 
+export function gerarCodigo(): string {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return code;
+}
+
 export function totalPessoa(pessoa: Pessoa): number {
   return pessoa.itens.reduce((acc, item) => acc + item.valor, 0);
 }
