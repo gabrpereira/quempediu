@@ -80,21 +80,21 @@ const Index = () => {
       <Header />
 
       {/* Hero */}
-      <div className="bg-dark px-6 pt-8 pb-12 text-center">
+      <div className="bg-primary px-6 pt-8 pb-12 text-center">
         <div className="animate-float inline-block mb-4">
           <Logo size={64} />
         </div>
-        <h1 className="font-display font-black text-3xl text-dark-foreground leading-tight tracking-tight mb-2">
-          <span className="text-primary">Cada um</span> paga<br />
-          só o que <span className="text-verde">pediu</span>.
+        <h1 className="font-display font-black text-3xl text-primary-foreground leading-tight tracking-tight mb-2">
+          <span>Cada um</span> paga<br />
+          só o que <span className="text-accent">pediu</span>.
         </h1>
-        <p className="text-dark-foreground/50 text-sm max-w-xs mx-auto">
+        <p className="text-primary-foreground/60 text-sm max-w-xs mx-auto">
           Sem rolo na hora de fechar a conta. Comanda organizada, amizade preservada.
         </p>
         <div className="flex gap-3 justify-center mt-6">
           <Button
             onClick={() => setShowDialog(true)}
-            className="font-display font-bold text-base px-6 h-12 rounded-2xl shadow-lg shadow-primary/30"
+            className="font-display font-bold text-base px-6 h-12 rounded-2xl shadow-lg shadow-primary-foreground/20 bg-card text-foreground hover:bg-card/90"
           >
             <Plus className="h-5 w-5 mr-2" />
             Nova Mesa
@@ -102,7 +102,7 @@ const Index = () => {
           <Button
             onClick={() => setShowEntrar(true)}
             variant="outline"
-            className="font-display font-bold text-base px-6 h-12 rounded-2xl border-2 border-dark-foreground/20 text-dark-foreground bg-transparent hover:bg-dark-foreground/10"
+            className="font-display font-bold text-base px-6 h-12 rounded-2xl border-2 border-primary-foreground/30 text-primary-foreground bg-transparent hover:bg-primary-foreground/10"
           >
             <LogIn className="h-5 w-5 mr-2" />
             Entrar
