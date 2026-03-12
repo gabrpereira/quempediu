@@ -1,6 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import { Mesa, Pessoa, Item, gerarCodigo, EMOJIS_MESA, CORES_AVATAR } from '@/types/mesa';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useAuth } from '@/contexts/AuthContext';
 
 // Fetch a single mesa with pessoas and itens
 async function fetchMesa(id: string): Promise<Mesa | null> {
