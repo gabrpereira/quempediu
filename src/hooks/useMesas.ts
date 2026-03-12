@@ -33,16 +33,44 @@ async function fetchMesa(id: string): Promise<Mesa | null> {
   return { ...mesa, pessoas: pessoasComItens };
 }
 
-// Fetch all mesas (list view)
-async function fetchMesas(): Promise<Mesa[]> {
-  const { data: mesas, error } = await supabase
+// Fetch all mesas the user has access to (created or joined)
+async function fetchMyMesas(userId: string): Promise<Mesa[]> {
+  // Get mesa IDs where user has a pessoa
+  const { data: minhasPessoas } = await supabase
+    .from('pessoas')
+    .select('mesa_id')
+    .eq('user_id', userId);
+  const joinedMesaIds = (minhasPessoas || []).map(p => p.mesa_id);
+
+  // Get mesas user created
+  const { data: createdMesas } = await supabase
     .from('mesas')
     .select('*')
+    .eq('creator_id', userId)
     .order('criado_em', { ascending: false });
-  if (error || !mesas) return [];
+
+  // Get mesas user joined
+  let joinedMesas: any[] = [];
+  if (joinedMesaIds.length > 0) {
+    const { data } = await supabase
+      .from('mesas')
+      .select('*')
+      .in('id', joinedMesaIds)
+      .order('criado_em', { ascending: false });
+    joinedMesas = data || [];
+  }
+
+  // Merge and deduplicate
+  const allMesas = [...(createdMesas || []), ...joinedMesas];
+  const seen = new Set<string>();
+  const unique = allMesas.filter(m => {
+    if (seen.has(m.id)) return false;
+    seen.add(m.id);
+    return true;
+  });
 
   const result: Mesa[] = [];
-  for (const mesa of mesas) {
+  for (const mesa of unique) {
     const { data: pessoas } = await supabase
       .from('pessoas')
       .select('*')
