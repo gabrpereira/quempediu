@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Mesa, gerarId, EMOJIS_MESA } from '@/types/mesa';
+import { Mesa, gerarId, gerarCodigo, EMOJIS_MESA } from '@/types/mesa';
 
 const STORAGE_KEY = 'quem-pediu-mesas';
 
