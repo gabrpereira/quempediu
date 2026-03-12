@@ -191,10 +191,12 @@ const MesaPage = () => {
                   key={pessoa.id}
                   pessoa={pessoa}
                   canEdit={canEdit}
+                  isCreator={isCreator}
                   onAddItem={() => setAddItemPessoaId(pessoa.id)}
                   onRemoveItem={(itemId) => removeItem(itemId)}
                   onRemovePessoa={() => removePessoa(pessoa.id)}
                   onUpdateQtd={(itemId, qtd) => updateItemQtd(itemId, qtd)}
+                  onTogglePago={() => togglePago(pessoa.id, !pessoa.pago)}
                 />
               );
             })}
