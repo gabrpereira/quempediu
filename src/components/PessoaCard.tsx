@@ -98,6 +98,13 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
             </div>
           ))}
         </div>
+
+        <div className="flex items-center justify-between px-3 py-1.5">
+          <span className="text-xs font-medium text-muted-foreground">Total</span>
+          <span className={`font-display font-bold text-sm ${pessoa.pago ? 'text-green-600 line-through' : 'text-primary'}`}>
+            {formatCurrency(total)}
+          </span>
+        </div>
       )}
 
       {canEdit ? (
