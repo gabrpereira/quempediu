@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useMesas } from '@/hooks/useMesas';
-import { gerarId, totalMesa } from '@/types/mesa';
+import { useMesa } from '@/hooks/useMesas';
+import { totalMesa, CORES_AVATAR } from '@/types/mesa';
 import Header from '@/components/Header';
 import PessoaCard from '@/components/PessoaCard';
 import AddPessoaDialog from '@/components/AddPessoaDialog';
 import AddItemDialog from '@/components/AddItemDialog';
 import { Button } from '@/components/ui/button';
-import { UserPlus, Copy, Check, Share2 } from 'lucide-react';
+import { UserPlus, Copy, Check, Share2, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+
+const formatCurrency = (v: number) =>
+  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 const CopyButton = ({ text }: { text: string }) => {
   const [copied, setCopied] = useState(false);
@@ -25,17 +28,24 @@ const CopyButton = ({ text }: { text: string }) => {
   );
 };
 
-const formatCurrency = (v: number) =>
-  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
 const MesaPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { mesas, atualizarMesa } = useMesas();
-  const mesa = mesas.find(m => m.id === id);
+  const { mesa, isLoading, addPessoa, removePessoa, addItem, removeItem } = useMesa(id);
 
   const [showAddPessoa, setShowAddPessoa] = useState(false);
   const [addItemPessoaId, setAddItemPessoaId] = useState<string | null>(null);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <div className="flex-1 flex items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </div>
+    );
+  }
 
   if (!mesa) {
     return (
@@ -51,40 +61,14 @@ const MesaPage = () => {
     );
   }
 
-  const addPessoa = (nome: string, emoji: string, cor: string) => {
-    atualizarMesa({
-      ...mesa,
-      pessoas: [...mesa.pessoas, { id: gerarId(), nome, emoji, cor, itens: [] }],
-    });
+  const handleAddPessoa = (nome: string, emoji: string, cor: string) => {
+    addPessoa(nome, emoji, cor);
+    setShowAddPessoa(false);
   };
 
-  const removePessoa = (pessoaId: string) => {
-    atualizarMesa({
-      ...mesa,
-      pessoas: mesa.pessoas.filter(p => p.id !== pessoaId),
-    });
-  };
-
-  const addItem = (pessoaId: string, nome: string, valor: number) => {
-    atualizarMesa({
-      ...mesa,
-      pessoas: mesa.pessoas.map(p =>
-        p.id === pessoaId
-          ? { ...p, itens: [...p.itens, { id: gerarId(), nome, valor }] }
-          : p
-      ),
-    });
-  };
-
-  const removeItem = (pessoaId: string, itemId: string) => {
-    atualizarMesa({
-      ...mesa,
-      pessoas: mesa.pessoas.map(p =>
-        p.id === pessoaId
-          ? { ...p, itens: p.itens.filter(i => i.id !== itemId) }
-          : p
-      ),
-    });
+  const handleAddItem = (pessoaId: string, nome: string, valor: number) => {
+    addItem(pessoaId, nome, valor);
+    setAddItemPessoaId(null);
   };
 
   const total = totalMesa(mesa);
@@ -142,7 +126,7 @@ const MesaPage = () => {
                 key={pessoa.id}
                 pessoa={pessoa}
                 onAddItem={() => setAddItemPessoaId(pessoa.id)}
-                onRemoveItem={(itemId) => removeItem(pessoa.id, itemId)}
+                onRemoveItem={(itemId) => removeItem(itemId)}
                 onRemovePessoa={() => removePessoa(pessoa.id)}
               />
             ))}
@@ -164,14 +148,14 @@ const MesaPage = () => {
       <AddPessoaDialog
         open={showAddPessoa}
         onClose={() => setShowAddPessoa(false)}
-        onAdd={addPessoa}
+        onAdd={handleAddPessoa}
         pessoasCount={mesa.pessoas.length}
       />
       {pessoaParaItem && (
         <AddItemDialog
           open={!!addItemPessoaId}
           onClose={() => setAddItemPessoaId(null)}
-          onAdd={(nome, valor) => addItem(addItemPessoaId!, nome, valor)}
+          onAdd={(nome, valor) => handleAddItem(addItemPessoaId!, nome, valor)}
           pessoaNome={pessoaParaItem.nome}
         />
       )}

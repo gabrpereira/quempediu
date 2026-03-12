@@ -5,7 +5,7 @@ import { totalMesa } from '@/types/mesa';
 import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Plus, Trash2, Users, ChevronRight, LogIn, Copy, Check } from 'lucide-react';
+import { Plus, Trash2, Users, ChevronRight, LogIn, Copy, Check, Loader2 } from 'lucide-react';
 import Logo from '@/components/Logo';
 import { toast } from 'sonner';
 import {
@@ -22,38 +22,35 @@ const formatCurrency = (v: number) =>
 
 const Index = () => {
   const navigate = useNavigate();
-  const { mesas, criarMesa, removerMesa, buscarPorCodigo } = useMesas();
+  const { mesas, isLoading, criarMesa, removerMesa, buscarPorCodigo } = useMesas();
   const [showDialog, setShowDialog] = useState(false);
   const [showEntrar, setShowEntrar] = useState(false);
   const [showCodigo, setShowCodigo] = useState<string | null>(null);
   const [nomeMesa, setNomeMesa] = useState('');
   const [codigoInput, setCodigoInput] = useState('');
   const [copiado, setCopiado] = useState(false);
+  const [criando, setCriando] = useState(false);
 
-  const handleCriar = (e: React.FormEvent) => {
+  const handleCriar = async (e: React.FormEvent) => {
     e.preventDefault();
     if (nomeMesa.trim()) {
-      const id = criarMesa(nomeMesa.trim());
-      setNomeMesa('');
-      setShowDialog(false);
-      // Find the mesa to show its code
-      const mesa = mesas.find(m => m.id === id) || 
-        // It was just added, search in updated state via timeout
-        null;
-      // Show code dialog after creation
-      setTimeout(() => {
-        const allMesas = JSON.parse(localStorage.getItem('quem-pediu-mesas') || '[]');
-        const novaMesa = allMesas.find((m: any) => m.id === id);
-        if (novaMesa) {
-          setShowCodigo(novaMesa.codigo);
-        }
-      }, 50);
+      setCriando(true);
+      try {
+        const { id, codigo } = await criarMesa(nomeMesa.trim());
+        setNomeMesa('');
+        setShowDialog(false);
+        setShowCodigo(codigo);
+      } catch {
+        toast.error('Erro ao criar mesa');
+      } finally {
+        setCriando(false);
+      }
     }
   };
 
-  const handleEntrar = (e: React.FormEvent) => {
+  const handleEntrar = async (e: React.FormEvent) => {
     e.preventDefault();
-    const mesa = buscarPorCodigo(codigoInput.trim());
+    const mesa = await buscarPorCodigo(codigoInput.trim());
     if (mesa) {
       setCodigoInput('');
       setShowEntrar(false);
@@ -68,6 +65,14 @@ const Index = () => {
     setCopiado(true);
     toast.success('Código copiado!');
     setTimeout(() => setCopiado(false), 2000);
+  };
+
+  const handleFecharCodigo = async () => {
+    if (showCodigo) {
+      const mesa = await buscarPorCodigo(showCodigo);
+      setShowCodigo(null);
+      if (mesa) navigate(`/mesa/${mesa.id}`);
+    }
   };
 
   return (
@@ -107,7 +112,11 @@ const Index = () => {
 
       {/* Lista de mesas */}
       <div className="flex-1 px-4 py-6 -mt-4">
-        {mesas.length === 0 ? (
+        {isLoading ? (
+          <div className="flex justify-center py-16">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          </div>
+        ) : mesas.length === 0 ? (
           <div className="text-center py-16 text-muted-foreground">
             <p className="text-lg font-display font-bold mb-1">Nenhuma mesa aberta</p>
             <p className="text-sm">Crie uma mesa para começar a dividir a conta!</p>
@@ -171,7 +180,8 @@ const Index = () => {
               autoFocus
             />
             <DialogFooter>
-              <Button type="submit" className="w-full font-display font-bold">
+              <Button type="submit" className="w-full font-display font-bold" disabled={criando}>
+                {criando && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
                 Criar Mesa
               </Button>
             </DialogFooter>
@@ -207,7 +217,7 @@ const Index = () => {
       </Dialog>
 
       {/* Dialog código gerado */}
-      <Dialog open={!!showCodigo} onOpenChange={() => { setShowCodigo(null); if (showCodigo) { const allMesas = JSON.parse(localStorage.getItem('quem-pediu-mesas') || '[]'); const m = allMesas.find((x: any) => x.codigo === showCodigo); if (m) navigate(`/mesa/${m.id}`); } }}>
+      <Dialog open={!!showCodigo} onOpenChange={handleFecharCodigo}>
         <DialogContent className="sm:max-w-sm text-center">
           <DialogHeader>
             <DialogTitle className="font-display text-xl">Mesa criada! 🎉</DialogTitle>
