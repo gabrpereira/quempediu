@@ -14,7 +14,97 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      itens: {
+        Row: {
+          criado_em: string
+          id: string
+          nome: string
+          pessoa_id: string
+          valor: number
+        }
+        Insert: {
+          criado_em?: string
+          id?: string
+          nome: string
+          pessoa_id: string
+          valor?: number
+        }
+        Update: {
+          criado_em?: string
+          id?: string
+          nome?: string
+          pessoa_id?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "itens_pessoa_id_fkey"
+            columns: ["pessoa_id"]
+            isOneToOne: false
+            referencedRelation: "pessoas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mesas: {
+        Row: {
+          codigo: string
+          criado_em: string
+          emoji: string
+          id: string
+          nome: string
+        }
+        Insert: {
+          codigo: string
+          criado_em?: string
+          emoji?: string
+          id?: string
+          nome: string
+        }
+        Update: {
+          codigo?: string
+          criado_em?: string
+          emoji?: string
+          id?: string
+          nome?: string
+        }
+        Relationships: []
+      }
+      pessoas: {
+        Row: {
+          cor: string
+          criado_em: string
+          emoji: string
+          id: string
+          mesa_id: string
+          nome: string
+        }
+        Insert: {
+          cor?: string
+          criado_em?: string
+          emoji?: string
+          id?: string
+          mesa_id: string
+          nome: string
+        }
+        Update: {
+          cor?: string
+          criado_em?: string
+          emoji?: string
+          id?: string
+          mesa_id?: string
+          nome?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pessoas_mesa_id_fkey"
+            columns: ["mesa_id"]
+            isOneToOne: false
+            referencedRelation: "mesas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
