@@ -13,6 +13,7 @@ export interface Pessoa {
   nome: string;
   emoji: string;
   cor: string;
+  pago: boolean;
   itens: Item[];
 }
 

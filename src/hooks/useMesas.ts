@@ -245,5 +245,6 @@ export function useMesa(id: string | undefined) {
     addItem: (pessoaId: string, nome: string, valor: number) => addItemMut.mutate({ pessoaId, nome, valor }),
     removeItem: (itemId: string) => removeItemMut.mutate(itemId),
     updateItemQtd: (itemId: string, quantidade: number) => updateItemQtdMut.mutate({ itemId, quantidade }),
+    togglePago: (pessoaId: string, pago: boolean) => togglePagoMut.mutate({ pessoaId, pago }),
   };
 }
