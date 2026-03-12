@@ -52,6 +52,7 @@ export type Database = {
       mesas: {
         Row: {
           codigo: string
+          creator_id: string | null
           criado_em: string
           emoji: string
           id: string
@@ -59,6 +60,7 @@ export type Database = {
         }
         Insert: {
           codigo: string
+          creator_id?: string | null
           criado_em?: string
           emoji?: string
           id?: string
@@ -66,6 +68,7 @@ export type Database = {
         }
         Update: {
           codigo?: string
+          creator_id?: string | null
           criado_em?: string
           emoji?: string
           id?: string

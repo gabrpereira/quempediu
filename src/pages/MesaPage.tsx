@@ -7,7 +7,8 @@ import Header from '@/components/Header';
 import PessoaCard from '@/components/PessoaCard';
 import AddItemDialog from '@/components/AddItemDialog';
 import { Button } from '@/components/ui/button';
-import { UserPlus, Copy, Check, Share2, Loader2 } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { UserPlus, Copy, Check, Share2, Loader2, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 
 const formatCurrency = (v: number) =>
@@ -35,6 +36,7 @@ const MesaPage = () => {
   const { mesa, isLoading, addPessoa, removePessoa, addItem, removeItem, updateItemQtd } = useMesa(id);
 
   const [addItemPessoaId, setAddItemPessoaId] = useState<string | null>(null);
+  const [codigoInput, setCodigoInput] = useState('');
 
   if (isLoading) {
     return (
@@ -61,8 +63,60 @@ const MesaPage = () => {
     );
   }
 
-  // Check if the current user already has a pessoa in this mesa
+  // Check if user has access: is creator or has a pessoa in the mesa
+  const isCreator = mesa.creator_id === user?.id;
   const minhaPessoa = mesa.pessoas.find(p => p.user_id === user?.id);
+  const hasAccess = isCreator || !!minhaPessoa;
+
+  if (!hasAccess) {
+    const handleCodeSubmit = (e: React.FormEvent) => {
+      e.preventDefault();
+      if (codigoInput.trim().toUpperCase() === mesa.codigo) {
+        // Code is correct — auto-join the user
+        const nome = profile?.display_name || user?.email?.split('@')[0] || 'Anônimo';
+        const emojiIdx = mesa.pessoas.length % EMOJIS_PESSOA.length;
+        const corIdx = mesa.pessoas.length % CORES_AVATAR.length;
+        if (user) {
+          addPessoa(nome, EMOJIS_PESSOA[emojiIdx], CORES_AVATAR[corIdx], user.id);
+        }
+        setCodigoInput('');
+      } else {
+        toast.error('Código incorreto', { description: 'Verifique o código e tente novamente.' });
+      }
+    };
+
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <div className="flex-1 flex items-center justify-center text-center p-6">
+          <div className="max-w-sm w-full">
+            <Lock className="h-12 w-12 text-primary mx-auto mb-4" />
+            <p className="font-display font-bold text-xl mb-2">Mesa protegida</p>
+            <p className="text-muted-foreground text-sm mb-6">
+              Digite o código de acesso para entrar nesta mesa.
+            </p>
+            <form onSubmit={handleCodeSubmit} className="space-y-4">
+              <Input
+                placeholder="Ex: A3K7M2"
+                value={codigoInput}
+                onChange={e => setCodigoInput(e.target.value.toUpperCase())}
+                maxLength={6}
+                className="text-center font-mono text-2xl tracking-[0.3em] h-14 uppercase"
+                autoFocus
+              />
+              <Button type="submit" className="w-full font-display font-bold" disabled={codigoInput.trim().length < 6}>
+                Entrar na Mesa
+              </Button>
+              <Button variant="outline" className="w-full" onClick={() => navigate('/')}>
+                Voltar
+              </Button>
+            </form>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const isOwner = (pessoaUserId: string | null) => user?.id === pessoaUserId;
 
   const handleEntrarNaMesa = () => {

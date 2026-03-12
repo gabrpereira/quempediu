@@ -21,6 +21,7 @@ export interface Mesa {
   codigo: string;
   nome: string;
   emoji: string;
+  creator_id: string | null;
   pessoas: Pessoa[];
   criado_em: string;
 }
