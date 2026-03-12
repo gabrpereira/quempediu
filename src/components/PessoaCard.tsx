@@ -1,14 +1,16 @@
 import { Pessoa, totalPessoa } from '@/types/mesa';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2, X, Minus, Lock } from 'lucide-react';
+import { Plus, Trash2, X, Minus, Lock, CheckCircle2 } from 'lucide-react';
 
 interface Props {
   pessoa: Pessoa;
   canEdit: boolean;
+  isCreator: boolean;
   onAddItem: () => void;
   onRemoveItem: (itemId: string) => void;
   onRemovePessoa: () => void;
   onUpdateQtd?: (itemId: string, quantidade: number) => void;
+  onTogglePago?: () => void;
 }
 
 const formatCurrency = (v: number) =>
