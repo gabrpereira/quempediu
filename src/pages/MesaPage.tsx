@@ -137,7 +137,7 @@ const MesaPage = () => {
 
   return (
     <div className="min-h-screen flex flex-col pb-24">
-      <Header title={mesa.nome} />
+      <Header />
 
       {/* Mesa info bar */}
       <div className="bg-card border-b border-border px-4 py-4">
