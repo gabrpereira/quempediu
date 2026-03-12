@@ -128,6 +128,7 @@ const MesaPage = () => {
                 onAddItem={() => setAddItemPessoaId(pessoa.id)}
                 onRemoveItem={(itemId) => removeItem(itemId)}
                 onRemovePessoa={() => removePessoa(pessoa.id)}
+                onUpdateQtd={(itemId, qtd) => updateItemQtd(itemId, qtd)}
               />
             ))}
           </div>
