@@ -42,9 +42,8 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
         {pessoa.pago && (
           <span className="text-[9px] bg-green-500/10 text-green-600 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Pago ✓</span>
         )}
-        <span className={`font-display font-bold text-sm ${pessoa.pago ? 'text-green-600 line-through' : 'text-primary'}`}>
-          {formatCurrency(total)}
-        </span>
+
+
         {(canEdit || isCreator) && (
           <button
             onClick={onTogglePago}
