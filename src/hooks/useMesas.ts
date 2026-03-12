@@ -44,5 +44,9 @@ export function useMesas() {
     setMesas(prev => prev.map(m => m.id === mesa.id ? mesa : m));
   }, []);
 
-  return { mesas, criarMesa, removerMesa, atualizarMesa };
+  const buscarPorCodigo = useCallback((codigo: string): Mesa | undefined => {
+    return mesas.find(m => m.codigo === codigo.toUpperCase());
+  }, [mesas]);
+
+  return { mesas, criarMesa, removerMesa, atualizarMesa, buscarPorCodigo };
 }
