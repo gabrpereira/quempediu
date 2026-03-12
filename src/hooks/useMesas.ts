@@ -26,6 +26,7 @@ export function useMesas() {
   const criarMesa = useCallback((nome: string) => {
     const nova: Mesa = {
       id: gerarId(),
+      codigo: gerarCodigo(),
       nome,
       emoji: EMOJIS_MESA[Math.floor(Math.random() * EMOJIS_MESA.length)],
       pessoas: [],
