@@ -18,14 +18,14 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-dark flex flex-col items-center justify-center px-6">
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-6">
       <div className="animate-float mb-6">
         <Logo size={80} />
       </div>
-      <h1 className="font-display font-black text-4xl text-dark-foreground leading-tight tracking-tight text-center mb-2">
+      <h1 className="font-display font-black text-4xl text-foreground leading-tight tracking-tight text-center mb-2">
         <span className="text-primary">quem</span> pediu<span className="text-verde">?</span>
       </h1>
-      <p className="text-dark-foreground/50 text-sm text-center mb-10 max-w-xs">
+      <p className="text-muted-foreground text-sm text-center mb-10 max-w-xs">
         Cada um paga só o que pediu. Sem rolo na hora de fechar a conta.
       </p>
 
