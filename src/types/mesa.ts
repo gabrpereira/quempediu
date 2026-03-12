@@ -2,10 +2,12 @@ export interface Item {
   id: string;
   nome: string;
   valor: number;
+  pessoa_id: string;
 }
 
 export interface Pessoa {
   id: string;
+  mesa_id: string;
   nome: string;
   emoji: string;
   cor: string;
@@ -18,7 +20,7 @@ export interface Mesa {
   nome: string;
   emoji: string;
   pessoas: Pessoa[];
-  criadoEm: string;
+  criado_em: string;
 }
 
 export const EMOJIS_MESA = ['🍕', '🍔', '🍺', '🥗', '🍣', '🌮', '🍝', '☕', '🥩', '🍻'];
@@ -33,10 +35,6 @@ export const CORES_AVATAR = [
   'hsl(180 60% 90%)',
   'hsl(310 60% 90%)',
 ];
-
-export function gerarId(): string {
-  return Math.random().toString(36).substring(2, 10);
-}
 
 export function gerarCodigo(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
