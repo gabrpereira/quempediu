@@ -140,7 +140,7 @@ const MesaPage = () => {
       <Header />
 
       {/* Mesa info bar */}
-      <div className="bg-card border-b border-border px-4 py-4">
+      <div className="bg-background border-b border-border px-4 py-4">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-primary/20 flex items-center justify-center text-2xl">
             {mesa.emoji}
