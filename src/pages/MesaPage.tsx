@@ -158,7 +158,7 @@ const MesaPage = () => {
               className="font-display font-bold rounded-xl"
             >
               <UserPlus className="h-4 w-4 mr-1" />
-              Entrar
+              Sentar na Mesa
             </Button>
           )}
         </div>
