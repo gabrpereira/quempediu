@@ -25,7 +25,7 @@ const Header = ({ title }: { title?: string }) => {
         </Button>
       )}
       <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
-        <Logo size={32} />
+        <Logo size={32} variant="light" />
         <div className="font-display font-black text-primary-foreground leading-none">
           <span>quem</span>{' '}
           <span>pediu</span>
