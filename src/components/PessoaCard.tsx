@@ -16,11 +16,11 @@ interface Props {
 const formatCurrency = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-const PessoaCard = ({ pessoa, canEdit, onAddItem, onRemoveItem, onRemovePessoa, onUpdateQtd }: Props) => {
+const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRemovePessoa, onUpdateQtd, onTogglePago }: Props) => {
   const total = totalPessoa(pessoa);
 
   return (
-    <div className={`bg-card rounded-2xl p-4 shadow-sm border transition-all hover:shadow-md ${canEdit ? 'border-primary/30' : 'border-border'}`}>
+    <div className={`bg-card rounded-2xl p-4 shadow-sm border transition-all hover:shadow-md ${pessoa.pago ? 'border-green-500/40 bg-green-50/30 dark:bg-green-950/10' : canEdit ? 'border-primary/30' : 'border-border'}`}>
       <div className="flex items-center gap-3 mb-3">
         <div
           className="w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0"
