@@ -130,10 +130,10 @@ export function useMesa(id: string | undefined) {
   });
 
   const addPessoaMut = useMutation({
-    mutationFn: async ({ nome, emoji, cor }: { nome: string; emoji: string; cor: string }) => {
+    mutationFn: async ({ nome, emoji, cor, userId }: { nome: string; emoji: string; cor: string; userId: string }) => {
       const { error } = await supabase
         .from('pessoas')
-        .insert({ mesa_id: id!, nome, emoji, cor });
+        .insert({ mesa_id: id!, nome, emoji, cor, user_id: userId });
       if (error) throw error;
     },
     onSuccess: () => {
@@ -194,7 +194,7 @@ export function useMesa(id: string | undefined) {
   return {
     mesa,
     isLoading,
-    addPessoa: (nome: string, emoji: string, cor: string) => addPessoaMut.mutate({ nome, emoji, cor }),
+    addPessoa: (nome: string, emoji: string, cor: string, userId: string) => addPessoaMut.mutate({ nome, emoji, cor, userId }),
     removePessoa: (pessoaId: string) => removePessoaMut.mutate(pessoaId),
     addItem: (pessoaId: string, nome: string, valor: number) => addItemMut.mutate({ pessoaId, nome, valor }),
     removeItem: (itemId: string) => removeItemMut.mutate(itemId),

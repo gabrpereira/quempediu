@@ -9,6 +9,7 @@ export interface Item {
 export interface Pessoa {
   id: string;
   mesa_id: string;
+  user_id: string | null;
   nome: string;
   emoji: string;
   cor: string;

@@ -1,12 +1,14 @@
 import Logo from './Logo';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/contexts/AuthContext';
 
 const Header = ({ title }: { title?: string }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const { user, profile, signOut } = useAuth();
 
   return (
     <header className="sticky top-0 z-50 bg-dark px-4 py-3 flex items-center gap-3 shadow-lg">
@@ -23,11 +25,23 @@ const Header = ({ title }: { title?: string }) => {
           <span className="text-verde">?</span>
         </div>
       </div>
-      {title && (
-        <span className="ml-auto text-sm text-dark-foreground/50 font-body truncate">
-          {title}
-        </span>
-      )}
+      <div className="ml-auto flex items-center gap-2">
+        {title && (
+          <span className="text-sm text-dark-foreground/50 font-body truncate max-w-[120px]">
+            {title}
+          </span>
+        )}
+        {user && (
+          <>
+            {profile?.avatar_url && (
+              <img src={profile.avatar_url} alt="" className="w-7 h-7 rounded-full" />
+            )}
+            <Button variant="ghost" size="icon" onClick={signOut} className="text-dark-foreground/50 hover:text-dark-foreground hover:bg-dark/80 h-8 w-8">
+              <LogOut className="h-4 w-4" />
+            </Button>
+          </>
+        )}
+      </div>
     </header>
   );
 };

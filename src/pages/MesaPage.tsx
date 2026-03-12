@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useMesa } from '@/hooks/useMesas';
-import { totalMesa, CORES_AVATAR } from '@/types/mesa';
+import { totalMesa, CORES_AVATAR, EMOJIS_PESSOA } from '@/types/mesa';
+import { useAuth } from '@/contexts/AuthContext';
 import Header from '@/components/Header';
 import PessoaCard from '@/components/PessoaCard';
-import AddPessoaDialog from '@/components/AddPessoaDialog';
 import AddItemDialog from '@/components/AddItemDialog';
 import { Button } from '@/components/ui/button';
 import { UserPlus, Copy, Check, Share2, Loader2 } from 'lucide-react';
@@ -31,9 +31,9 @@ const CopyButton = ({ text }: { text: string }) => {
 const MesaPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { user, profile } = useAuth();
   const { mesa, isLoading, addPessoa, removePessoa, addItem, removeItem, updateItemQtd } = useMesa(id);
 
-  const [showAddPessoa, setShowAddPessoa] = useState(false);
   const [addItemPessoaId, setAddItemPessoaId] = useState<string | null>(null);
 
   if (isLoading) {
@@ -61,9 +61,16 @@ const MesaPage = () => {
     );
   }
 
-  const handleAddPessoa = (nome: string, emoji: string, cor: string) => {
-    addPessoa(nome, emoji, cor);
-    setShowAddPessoa(false);
+  // Check if the current user already has a pessoa in this mesa
+  const minhaPessoa = mesa.pessoas.find(p => p.user_id === user?.id);
+  const isOwner = (pessoaUserId: string | null) => user?.id === pessoaUserId;
+
+  const handleEntrarNaMesa = () => {
+    if (!user) return;
+    const nome = profile?.display_name || user.email?.split('@')[0] || 'Anônimo';
+    const emojiIdx = mesa.pessoas.length % EMOJIS_PESSOA.length;
+    const corIdx = mesa.pessoas.length % CORES_AVATAR.length;
+    addPessoa(nome, EMOJIS_PESSOA[emojiIdx], CORES_AVATAR[corIdx], user.id);
   };
 
   const handleAddItem = (pessoaId: string, nome: string, valor: number) => {
@@ -90,14 +97,16 @@ const MesaPage = () => {
               {mesa.pessoas.length} {mesa.pessoas.length === 1 ? 'pessoa' : 'pessoas'}
             </p>
           </div>
-          <Button
-            size="sm"
-            onClick={() => setShowAddPessoa(true)}
-            className="font-display font-bold rounded-xl"
-          >
-            <UserPlus className="h-4 w-4 mr-1" />
-            Pessoa
-          </Button>
+          {!minhaPessoa && (
+            <Button
+              size="sm"
+              onClick={handleEntrarNaMesa}
+              className="font-display font-bold rounded-xl"
+            >
+              <UserPlus className="h-4 w-4 mr-1" />
+              Entrar
+            </Button>
+          )}
         </div>
         {/* Code share bar */}
         <div className="mt-3 flex items-center gap-2 bg-dark-foreground/5 rounded-xl px-3 py-2">
@@ -114,23 +123,27 @@ const MesaPage = () => {
           <div className="text-center py-16 text-muted-foreground">
             <p className="text-4xl mb-3">👥</p>
             <p className="font-display font-bold mb-1">Ninguém na mesa ainda</p>
-            <p className="text-sm">Adicione as pessoas para começar!</p>
+            <p className="text-sm">Clique em "Entrar" para se adicionar!</p>
           </div>
         ) : (
           <div className="space-y-3 max-w-lg mx-auto">
             <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium">
               O que cada um pediu
             </p>
-            {mesa.pessoas.map(pessoa => (
-              <PessoaCard
-                key={pessoa.id}
-                pessoa={pessoa}
-                onAddItem={() => setAddItemPessoaId(pessoa.id)}
-                onRemoveItem={(itemId) => removeItem(itemId)}
-                onRemovePessoa={() => removePessoa(pessoa.id)}
-                onUpdateQtd={(itemId, qtd) => updateItemQtd(itemId, qtd)}
-              />
-            ))}
+            {mesa.pessoas.map(pessoa => {
+              const canEdit = isOwner(pessoa.user_id);
+              return (
+                <PessoaCard
+                  key={pessoa.id}
+                  pessoa={pessoa}
+                  canEdit={canEdit}
+                  onAddItem={() => setAddItemPessoaId(pessoa.id)}
+                  onRemoveItem={(itemId) => removeItem(itemId)}
+                  onRemovePessoa={() => removePessoa(pessoa.id)}
+                  onUpdateQtd={(itemId, qtd) => updateItemQtd(itemId, qtd)}
+                />
+              );
+            })}
           </div>
         )}
       </div>
@@ -145,13 +158,7 @@ const MesaPage = () => {
         </div>
       )}
 
-      {/* Dialogs */}
-      <AddPessoaDialog
-        open={showAddPessoa}
-        onClose={() => setShowAddPessoa(false)}
-        onAdd={handleAddPessoa}
-        pessoasCount={mesa.pessoas.length}
-      />
+      {/* Add item dialog */}
       {pessoaParaItem && (
         <AddItemDialog
           open={!!addItemPessoaId}
