@@ -130,10 +130,10 @@ export function useMesa(id: string | undefined) {
   });
 
   const addPessoaMut = useMutation({
-    mutationFn: async ({ nome, emoji, cor }: { nome: string; emoji: string; cor: string }) => {
+    mutationFn: async ({ nome, emoji, cor, userId }: { nome: string; emoji: string; cor: string; userId: string }) => {
       const { error } = await supabase
         .from('pessoas')
-        .insert({ mesa_id: id!, nome, emoji, cor });
+        .insert({ mesa_id: id!, nome, emoji, cor, user_id: userId });
       if (error) throw error;
     },
     onSuccess: () => {
