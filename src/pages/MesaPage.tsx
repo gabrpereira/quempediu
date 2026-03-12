@@ -23,7 +23,7 @@ const CopyButton = ({ text }: { text: string }) => {
     setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <button onClick={handleCopy} className="text-dark-foreground/40 hover:text-primary transition-colors">
+    <button onClick={handleCopy} className="text-muted-foreground hover:text-primary transition-colors">
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
     </button>
   );
