@@ -9,7 +9,21 @@ import AddItemDialog from '@/components/AddItemDialog';
 import { Button } from '@/components/ui/button';
 import { UserPlus, Copy, Check, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { useState as useStateReact } from 'react';
+
+const CopyButton = ({ text }: { text: string }) => {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    toast.success('Código copiado!');
+    setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <button onClick={handleCopy} className="text-dark-foreground/40 hover:text-primary transition-colors">
+      {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+    </button>
+  );
+};
 
 const formatCurrency = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
