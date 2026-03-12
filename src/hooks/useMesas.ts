@@ -209,6 +209,20 @@ export function useMesa(id: string | undefined) {
     },
   });
 
+  const togglePagoMut = useMutation({
+    mutationFn: async ({ pessoaId, pago }: { pessoaId: string; pago: boolean }) => {
+      const { error } = await supabase
+        .from('pessoas')
+        .update({ pago })
+        .eq('id', pessoaId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['mesa', id] });
+      queryClient.invalidateQueries({ queryKey: ['mesas'] });
+    },
+  });
+
   const updateItemQtdMut = useMutation({
     mutationFn: async ({ itemId, quantidade }: { itemId: string; quantidade: number }) => {
       const { error } = await supabase
