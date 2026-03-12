@@ -33,7 +33,7 @@ const MesaPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user, profile } = useAuth();
-  const { mesa, isLoading, addPessoa, removePessoa, addItem, removeItem, updateItemQtd } = useMesa(id);
+  const { mesa, isLoading, addPessoa, removePessoa, addItem, removeItem, updateItemQtd, togglePago } = useMesa(id);
 
   const [addItemPessoaId, setAddItemPessoaId] = useState<string | null>(null);
   const [codigoInput, setCodigoInput] = useState('');
