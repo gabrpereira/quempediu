@@ -7,7 +7,9 @@ import PessoaCard from '@/components/PessoaCard';
 import AddPessoaDialog from '@/components/AddPessoaDialog';
 import AddItemDialog from '@/components/AddItemDialog';
 import { Button } from '@/components/ui/button';
-import { UserPlus } from 'lucide-react';
+import { UserPlus, Copy, Check, Share2 } from 'lucide-react';
+import { toast } from 'sonner';
+import { useState as useStateReact } from 'react';
 
 const formatCurrency = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
