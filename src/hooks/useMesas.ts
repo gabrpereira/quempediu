@@ -105,10 +105,12 @@ async function fetchMesaPorCodigo(codigo: string): Promise<Mesa | null> {
 
 export function useMesas() {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
 
-  const { data: mesas = [], isLoading } = useQuery({
-    queryKey: ['mesas'],
-    queryFn: fetchMesas,
+  const { data: mesas = [], isLoading } = useQuery<Mesa[]>({
+    queryKey: ['mesas', user?.id],
+    queryFn: () => (user ? fetchMyMesas(user.id) : Promise.resolve([])),
+    enabled: !!user,
   });
 
   const criarMesaMut = useMutation({
@@ -119,6 +121,7 @@ export function useMesas() {
           nome,
           codigo: gerarCodigo(),
           emoji: EMOJIS_MESA[Math.floor(Math.random() * EMOJIS_MESA.length)],
+          creator_id: user?.id,
         })
         .select()
         .single();
