@@ -194,7 +194,7 @@ export function useMesa(id: string | undefined) {
   return {
     mesa,
     isLoading,
-    addPessoa: (nome: string, emoji: string, cor: string) => addPessoaMut.mutate({ nome, emoji, cor }),
+    addPessoa: (nome: string, emoji: string, cor: string, userId: string) => addPessoaMut.mutate({ nome, emoji, cor, userId }),
     removePessoa: (pessoaId: string) => removePessoaMut.mutate(pessoaId),
     addItem: (pessoaId: string, nome: string, valor: number) => addItemMut.mutate({ pessoaId, nome, valor }),
     removeItem: (itemId: string) => removeItemMut.mutate(itemId),
