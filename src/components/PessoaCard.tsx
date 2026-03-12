@@ -42,9 +42,8 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
         {pessoa.pago && (
           <span className="text-[9px] bg-green-500/10 text-green-600 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Pago ✓</span>
         )}
-        <span className={`font-display font-bold text-sm ${pessoa.pago ? 'text-green-600 line-through' : 'text-primary'}`}>
-          {formatCurrency(total)}
-        </span>
+
+
         {(canEdit || isCreator) && (
           <button
             onClick={onTogglePago}
@@ -62,43 +61,51 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
       </div>
 
       {pessoa.itens.length > 0 && (
-        <div className="space-y-1.5 mb-3">
-          {pessoa.itens.map(item => (
-            <div key={item.id} className="flex items-center gap-2 text-sm bg-muted/50 rounded-lg px-3 py-1.5">
-              <span className="flex-1 truncate">{item.nome}</span>
-              {canEdit ? (
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    onClick={() => {
-                      if (item.quantidade <= 1) {
-                        onRemoveItem(item.id);
-                      } else {
-                        onUpdateQtd?.(item.id, item.quantidade - 1);
-                      }
-                    }}
-                    className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
-                  >
-                    {item.quantidade <= 1 ? <X className="h-3 w-3" /> : <Minus className="h-3 w-3" />}
-                  </button>
-                  <span className="w-6 text-center font-display font-bold text-xs">
-                    {item.quantidade}
-                  </span>
-                  <button
-                    onClick={() => onUpdateQtd?.(item.id, item.quantidade + 1)}
-                    className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors"
-                  >
-                    <Plus className="h-3 w-3" />
-                  </button>
-                </div>
-              ) : (
-                <span className="text-xs text-muted-foreground shrink-0">×{item.quantidade}</span>
-              )}
-              <span className="text-muted-foreground font-medium shrink-0 min-w-[60px] text-right">
-                {formatCurrency(item.valor * item.quantidade)}
-              </span>
-            </div>
-          ))}
-        </div>
+        <>
+          <div className="space-y-1.5 mb-2">
+            {pessoa.itens.map(item => (
+              <div key={item.id} className="flex items-center gap-2 text-sm bg-muted/50 rounded-lg px-3 py-1.5">
+                <span className="flex-1 truncate">{item.nome}</span>
+                {canEdit ? (
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      onClick={() => {
+                        if (item.quantidade <= 1) {
+                          onRemoveItem(item.id);
+                        } else {
+                          onUpdateQtd?.(item.id, item.quantidade - 1);
+                        }
+                      }}
+                      className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+                    >
+                      {item.quantidade <= 1 ? <X className="h-3 w-3" /> : <Minus className="h-3 w-3" />}
+                    </button>
+                    <span className="w-6 text-center font-display font-bold text-xs">
+                      {item.quantidade}
+                    </span>
+                    <button
+                      onClick={() => onUpdateQtd?.(item.id, item.quantidade + 1)}
+                      className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors"
+                    >
+                      <Plus className="h-3 w-3" />
+                    </button>
+                  </div>
+                ) : (
+                  <span className="text-xs text-muted-foreground shrink-0">×{item.quantidade}</span>
+                )}
+                <span className="text-muted-foreground font-medium shrink-0 min-w-[60px] text-right">
+                  {formatCurrency(item.valor * item.quantidade)}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center justify-between px-3 py-1.5 mb-2 border-t border-border">
+            <span className="text-xs font-medium text-muted-foreground">Total</span>
+            <span className={`font-display font-bold text-sm ${pessoa.pago ? 'text-green-600 line-through' : 'text-primary'}`}>
+              {formatCurrency(total)}
+            </span>
+          </div>
+        </>
       )}
 
       {canEdit ? (
