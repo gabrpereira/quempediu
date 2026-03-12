@@ -5,13 +5,15 @@ import { totalMesa } from '@/types/mesa';
 import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Plus, Trash2, Users, ChevronRight } from 'lucide-react';
+import { Plus, Trash2, Users, ChevronRight, LogIn, Copy, Check } from 'lucide-react';
 import Logo from '@/components/Logo';
+import { toast } from 'sonner';
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
   DialogFooter,
 } from '@/components/ui/dialog';
 
@@ -20,9 +22,13 @@ const formatCurrency = (v: number) =>
 
 const Index = () => {
   const navigate = useNavigate();
-  const { mesas, criarMesa, removerMesa } = useMesas();
+  const { mesas, criarMesa, removerMesa, buscarPorCodigo } = useMesas();
   const [showDialog, setShowDialog] = useState(false);
+  const [showEntrar, setShowEntrar] = useState(false);
+  const [showCodigo, setShowCodigo] = useState<string | null>(null);
   const [nomeMesa, setNomeMesa] = useState('');
+  const [codigoInput, setCodigoInput] = useState('');
+  const [copiado, setCopiado] = useState(false);
 
   const handleCriar = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,8 +36,38 @@ const Index = () => {
       const id = criarMesa(nomeMesa.trim());
       setNomeMesa('');
       setShowDialog(false);
-      navigate(`/mesa/${id}`);
+      // Find the mesa to show its code
+      const mesa = mesas.find(m => m.id === id) || 
+        // It was just added, search in updated state via timeout
+        null;
+      // Show code dialog after creation
+      setTimeout(() => {
+        const allMesas = JSON.parse(localStorage.getItem('quem-pediu-mesas') || '[]');
+        const novaMesa = allMesas.find((m: any) => m.id === id);
+        if (novaMesa) {
+          setShowCodigo(novaMesa.codigo);
+        }
+      }, 50);
     }
+  };
+
+  const handleEntrar = (e: React.FormEvent) => {
+    e.preventDefault();
+    const mesa = buscarPorCodigo(codigoInput.trim());
+    if (mesa) {
+      setCodigoInput('');
+      setShowEntrar(false);
+      navigate(`/mesa/${mesa.id}`);
+    } else {
+      toast.error('Mesa não encontrada', { description: 'Verifique o código e tente novamente.' });
+    }
+  };
+
+  const copiarCodigo = async (codigo: string) => {
+    await navigator.clipboard.writeText(codigo);
+    setCopiado(true);
+    toast.success('Código copiado!');
+    setTimeout(() => setCopiado(false), 2000);
   };
 
   return (
@@ -50,13 +86,23 @@ const Index = () => {
         <p className="text-dark-foreground/50 text-sm max-w-xs mx-auto">
           Sem rolo na hora de fechar a conta. Comanda organizada, amizade preservada.
         </p>
-        <Button
-          onClick={() => setShowDialog(true)}
-          className="mt-6 font-display font-bold text-base px-8 h-12 rounded-2xl shadow-lg shadow-primary/30"
-        >
-          <Plus className="h-5 w-5 mr-2" />
-          Nova Mesa
-        </Button>
+        <div className="flex gap-3 justify-center mt-6">
+          <Button
+            onClick={() => setShowDialog(true)}
+            className="font-display font-bold text-base px-6 h-12 rounded-2xl shadow-lg shadow-primary/30"
+          >
+            <Plus className="h-5 w-5 mr-2" />
+            Nova Mesa
+          </Button>
+          <Button
+            onClick={() => setShowEntrar(true)}
+            variant="outline"
+            className="font-display font-bold text-base px-6 h-12 rounded-2xl border-2 border-dark-foreground/20 text-dark-foreground bg-transparent hover:bg-dark-foreground/10"
+          >
+            <LogIn className="h-5 w-5 mr-2" />
+            Entrar
+          </Button>
+        </div>
       </div>
 
       {/* Lista de mesas */}
@@ -81,7 +127,12 @@ const Index = () => {
                   {mesa.emoji}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-display font-bold truncate">{mesa.nome}</p>
+                  <div className="flex items-center gap-2">
+                    <p className="font-display font-bold truncate">{mesa.nome}</p>
+                    <span className="text-[10px] font-mono bg-muted px-1.5 py-0.5 rounded text-muted-foreground tracking-wider shrink-0">
+                      {mesa.codigo}
+                    </span>
+                  </div>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Users className="h-3 w-3" />
                     <span>{mesa.pessoas.length} {mesa.pessoas.length === 1 ? 'pessoa' : 'pessoas'}</span>
@@ -125,6 +176,60 @@ const Index = () => {
               </Button>
             </DialogFooter>
           </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog entrar com código */}
+      <Dialog open={showEntrar} onOpenChange={setShowEntrar}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="font-display">Entrar na Mesa</DialogTitle>
+            <DialogDescription>
+              Digite o código de 6 caracteres compartilhado pelo amigo.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleEntrar} className="space-y-4">
+            <Input
+              placeholder="Ex: A3K7M2"
+              value={codigoInput}
+              onChange={e => setCodigoInput(e.target.value.toUpperCase())}
+              maxLength={6}
+              className="text-center font-mono text-2xl tracking-[0.3em] h-14 uppercase"
+              autoFocus
+            />
+            <DialogFooter>
+              <Button type="submit" className="w-full font-display font-bold" disabled={codigoInput.trim().length < 6}>
+                Entrar
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog código gerado */}
+      <Dialog open={!!showCodigo} onOpenChange={() => { setShowCodigo(null); if (showCodigo) { const allMesas = JSON.parse(localStorage.getItem('quem-pediu-mesas') || '[]'); const m = allMesas.find((x: any) => x.codigo === showCodigo); if (m) navigate(`/mesa/${m.id}`); } }}>
+        <DialogContent className="sm:max-w-sm text-center">
+          <DialogHeader>
+            <DialogTitle className="font-display text-xl">Mesa criada! 🎉</DialogTitle>
+            <DialogDescription>
+              Compartilhe este código com seus amigos para que eles entrem na mesa.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="py-4">
+            <div className="bg-dark rounded-2xl p-6 inline-block">
+              <p className="font-mono text-4xl font-bold tracking-[0.4em] text-primary">
+                {showCodigo}
+              </p>
+            </div>
+          </div>
+          <Button
+            variant="outline"
+            className="mx-auto font-display font-bold"
+            onClick={() => showCodigo && copiarCodigo(showCodigo)}
+          >
+            {copiado ? <Check className="h-4 w-4 mr-2" /> : <Copy className="h-4 w-4 mr-2" />}
+            {copiado ? 'Copiado!' : 'Copiar código'}
+          </Button>
         </DialogContent>
       </Dialog>
     </div>

@@ -7,7 +7,23 @@ import PessoaCard from '@/components/PessoaCard';
 import AddPessoaDialog from '@/components/AddPessoaDialog';
 import AddItemDialog from '@/components/AddItemDialog';
 import { Button } from '@/components/ui/button';
-import { UserPlus } from 'lucide-react';
+import { UserPlus, Copy, Check, Share2 } from 'lucide-react';
+import { toast } from 'sonner';
+
+const CopyButton = ({ text }: { text: string }) => {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    toast.success('Código copiado!');
+    setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <button onClick={handleCopy} className="text-dark-foreground/40 hover:text-primary transition-colors">
+      {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+    </button>
+  );
+};
 
 const formatCurrency = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -79,24 +95,33 @@ const MesaPage = () => {
       <Header title={mesa.nome} />
 
       {/* Mesa info bar */}
-      <div className="bg-dark px-4 py-4 flex items-center gap-3">
-        <div className="w-11 h-11 rounded-xl bg-primary/20 flex items-center justify-center text-2xl">
-          {mesa.emoji}
+      <div className="bg-dark px-4 py-4">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-xl bg-primary/20 flex items-center justify-center text-2xl">
+            {mesa.emoji}
+          </div>
+          <div className="flex-1">
+            <h1 className="font-display font-black text-lg text-dark-foreground leading-tight">{mesa.nome}</h1>
+            <p className="text-dark-foreground/40 text-xs">
+              {mesa.pessoas.length} {mesa.pessoas.length === 1 ? 'pessoa' : 'pessoas'}
+            </p>
+          </div>
+          <Button
+            size="sm"
+            onClick={() => setShowAddPessoa(true)}
+            className="font-display font-bold rounded-xl"
+          >
+            <UserPlus className="h-4 w-4 mr-1" />
+            Pessoa
+          </Button>
         </div>
-        <div className="flex-1">
-          <h1 className="font-display font-black text-lg text-dark-foreground leading-tight">{mesa.nome}</h1>
-          <p className="text-dark-foreground/40 text-xs">
-            {mesa.pessoas.length} {mesa.pessoas.length === 1 ? 'pessoa' : 'pessoas'}
-          </p>
+        {/* Code share bar */}
+        <div className="mt-3 flex items-center gap-2 bg-dark-foreground/5 rounded-xl px-3 py-2">
+          <Share2 className="h-3.5 w-3.5 text-dark-foreground/40 shrink-0" />
+          <p className="text-dark-foreground/40 text-xs flex-1">Código da mesa:</p>
+          <span className="font-mono text-sm font-bold tracking-[0.2em] text-primary">{mesa.codigo}</span>
+          <CopyButton text={mesa.codigo} />
         </div>
-        <Button
-          size="sm"
-          onClick={() => setShowAddPessoa(true)}
-          className="font-display font-bold rounded-xl"
-        >
-          <UserPlus className="h-4 w-4 mr-1" />
-          Pessoa
-        </Button>
       </div>
 
       {/* People list */}

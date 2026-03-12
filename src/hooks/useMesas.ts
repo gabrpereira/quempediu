@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Mesa, gerarId, EMOJIS_MESA } from '@/types/mesa';
+import { Mesa, gerarId, gerarCodigo, EMOJIS_MESA } from '@/types/mesa';
 
 const STORAGE_KEY = 'quem-pediu-mesas';
 
@@ -26,6 +26,7 @@ export function useMesas() {
   const criarMesa = useCallback((nome: string) => {
     const nova: Mesa = {
       id: gerarId(),
+      codigo: gerarCodigo(),
       nome,
       emoji: EMOJIS_MESA[Math.floor(Math.random() * EMOJIS_MESA.length)],
       pessoas: [],
@@ -43,5 +44,9 @@ export function useMesas() {
     setMesas(prev => prev.map(m => m.id === mesa.id ? mesa : m));
   }, []);
 
-  return { mesas, criarMesa, removerMesa, atualizarMesa };
+  const buscarPorCodigo = useCallback((codigo: string): Mesa | undefined => {
+    return mesas.find(m => m.codigo === codigo.toUpperCase());
+  }, [mesas]);
+
+  return { mesas, criarMesa, removerMesa, atualizarMesa, buscarPorCodigo };
 }
