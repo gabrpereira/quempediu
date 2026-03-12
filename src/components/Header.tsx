@@ -18,13 +18,17 @@ const Header = ({ title }: { title?: string }) => {
   const { user, profile, signOut } = useAuth();
 
   return (
-    <header className="sticky top-0 z-50 bg-primary px-4 py-3 flex items-center gap-3 shadow-lg">
-      {!isHome && (
-        <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="text-primary-foreground hover:bg-primary-foreground/10">
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
-      )}
-      <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
+    <header className="sticky top-0 z-50 bg-primary px-4 py-3 flex items-center shadow-lg">
+      {/* Left spacer / back button */}
+      <div className="w-10 flex items-center justify-start">
+        {!isHome && (
+          <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="text-primary-foreground hover:bg-primary-foreground/10">
+            <ArrowLeft className="h-5 w-5" />
+          </Button>
+        )}
+      </div>
+      {/* Center logo */}
+      <div className="flex-1 flex items-center justify-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
         <Logo size={32} variant="light" />
         <div className="font-display font-black text-primary-foreground leading-none">
           <span>quem</span>{' '}
@@ -32,7 +36,8 @@ const Header = ({ title }: { title?: string }) => {
           <span className="text-accent">?</span>
         </div>
       </div>
-      <div className="ml-auto flex items-center gap-2">
+      {/* Right menu */}
+      <div className="w-10 flex items-center justify-end">
         {title && (
           <span className="text-sm text-primary-foreground/60 font-body truncate max-w-[120px]">
             {title}
