@@ -94,7 +94,7 @@ const Index = () => {
         <div className="flex gap-3 justify-center mt-6">
           <Button
             onClick={() => setShowDialog(true)}
-            className="font-display font-bold text-base px-6 h-12 rounded-2xl shadow-lg shadow-primary-foreground/20 bg-card text-foreground hover:bg-card/90"
+            className="font-display font-bold text-base px-6 h-12 rounded-2xl shadow-lg"
           >
             <Plus className="h-5 w-5 mr-2" />
             Nova Mesa
@@ -102,7 +102,7 @@ const Index = () => {
           <Button
             onClick={() => setShowEntrar(true)}
             variant="outline"
-            className="font-display font-bold text-base px-6 h-12 rounded-2xl border-2 border-primary-foreground/30 text-primary-foreground bg-transparent hover:bg-primary-foreground/10"
+            className="font-display font-bold text-base px-6 h-12 rounded-2xl border-2"
           >
             <LogIn className="h-5 w-5 mr-2" />
             Entrar
