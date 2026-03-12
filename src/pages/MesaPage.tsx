@@ -148,9 +148,12 @@ const MesaPage = () => {
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-2">
               <h1 className="font-display font-black text-lg text-foreground leading-tight truncate">{mesa.nome}</h1>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="font-mono text-xs font-bold tracking-[0.15em] text-primary">{mesa.codigo}</span>
-                <CopyButton text={mesa.codigo} />
+              <div className="flex flex-col items-end shrink-0">
+                <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Código da mesa:</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="font-mono text-xs font-bold tracking-[0.15em] text-primary">{mesa.codigo}</span>
+                  <CopyButton text={mesa.codigo} />
+                </div>
               </div>
             </div>
             <p className="text-muted-foreground text-xs">
