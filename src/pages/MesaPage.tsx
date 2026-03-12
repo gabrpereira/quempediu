@@ -140,7 +140,7 @@ const MesaPage = () => {
       <Header />
 
       {/* Mesa info bar */}
-      <div className="bg-background border-b border-border px-4 py-4">
+      <div className="bg-background border-b border-border px-4 py-4 space-y-3">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-primary/20 flex items-center justify-center text-2xl">
             {mesa.emoji}
@@ -162,17 +162,16 @@ const MesaPage = () => {
               </div>
             </div>
           </div>
-          {!minhaPessoa && (
-            <Button
-              size="sm"
-              onClick={handleEntrarNaMesa}
-              className="font-display font-bold rounded-xl"
-            >
-              <UserPlus className="h-4 w-4 mr-1" />
-              Sentar na Mesa
-            </Button>
-          )}
         </div>
+        {!minhaPessoa && (
+          <Button
+            onClick={handleEntrarNaMesa}
+            className="w-full font-display font-bold rounded-xl"
+          >
+            <UserPlus className="h-4 w-4 mr-2" />
+            Sentar na Mesa
+          </Button>
+        )}
       </div>
 
       {/* People list */}
