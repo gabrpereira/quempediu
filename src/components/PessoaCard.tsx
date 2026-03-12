@@ -1,24 +1,26 @@
 import { Pessoa, totalPessoa } from '@/types/mesa';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2, X, Minus, Lock } from 'lucide-react';
+import { Plus, Trash2, X, Minus, Lock, CheckCircle2 } from 'lucide-react';
 
 interface Props {
   pessoa: Pessoa;
   canEdit: boolean;
+  isCreator: boolean;
   onAddItem: () => void;
   onRemoveItem: (itemId: string) => void;
   onRemovePessoa: () => void;
   onUpdateQtd?: (itemId: string, quantidade: number) => void;
+  onTogglePago?: () => void;
 }
 
 const formatCurrency = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-const PessoaCard = ({ pessoa, canEdit, onAddItem, onRemoveItem, onRemovePessoa, onUpdateQtd }: Props) => {
+const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRemovePessoa, onUpdateQtd, onTogglePago }: Props) => {
   const total = totalPessoa(pessoa);
 
   return (
-    <div className={`bg-card rounded-2xl p-4 shadow-sm border transition-all hover:shadow-md ${canEdit ? 'border-primary/30' : 'border-border'}`}>
+    <div className={`bg-card rounded-2xl p-4 shadow-sm border transition-all hover:shadow-md ${pessoa.pago ? 'border-green-500/40 bg-green-50/30 dark:bg-green-950/10' : canEdit ? 'border-primary/30' : 'border-border'}`}>
       <div className="flex items-center gap-3 mb-3">
         <div
           className="w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0"
@@ -37,9 +39,21 @@ const PessoaCard = ({ pessoa, canEdit, onAddItem, onRemoveItem, onRemovePessoa, 
             {pessoa.itens.length} {pessoa.itens.length === 1 ? 'item' : 'itens'}
           </p>
         </div>
-        <span className="font-display font-bold text-primary text-sm">
+        {pessoa.pago && (
+          <span className="text-[9px] bg-green-500/10 text-green-600 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Pago ✓</span>
+        )}
+        <span className={`font-display font-bold text-sm ${pessoa.pago ? 'text-green-600 line-through' : 'text-primary'}`}>
           {formatCurrency(total)}
         </span>
+        {(canEdit || isCreator) && (
+          <button
+            onClick={onTogglePago}
+            className={`h-7 w-7 rounded-full flex items-center justify-center transition-colors ${pessoa.pago ? 'bg-green-500/10 text-green-600 hover:bg-green-500/20' : 'bg-muted text-muted-foreground hover:bg-green-500/10 hover:text-green-600'}`}
+            title={pessoa.pago ? 'Marcar como não pago' : 'Marcar como pago'}
+          >
+            <CheckCircle2 className="h-4 w-4" />
+          </button>
+        )}
         {canEdit && (
           <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-destructive" onClick={onRemovePessoa}>
             <Trash2 className="h-3.5 w-3.5" />
