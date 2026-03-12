@@ -1,0 +1,1 @@
+ALTER TABLE public.itens ADD COLUMN quantidade INTEGER NOT NULL DEFAULT 1;

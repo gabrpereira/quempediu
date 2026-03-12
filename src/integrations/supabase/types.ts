@@ -20,6 +20,7 @@ export type Database = {
           id: string
           nome: string
           pessoa_id: string
+          quantidade: number
           valor: number
         }
         Insert: {
@@ -27,6 +28,7 @@ export type Database = {
           id?: string
           nome: string
           pessoa_id: string
+          quantidade?: number
           valor?: number
         }
         Update: {
@@ -34,6 +36,7 @@ export type Database = {
           id?: string
           nome?: string
           pessoa_id?: string
+          quantidade?: number
           valor?: number
         }
         Relationships: [
