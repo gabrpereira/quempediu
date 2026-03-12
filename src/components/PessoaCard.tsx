@@ -1,18 +1,19 @@
 import { Pessoa, totalPessoa } from '@/types/mesa';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2, X } from 'lucide-react';
+import { Plus, Trash2, X, Minus } from 'lucide-react';
 
 interface Props {
   pessoa: Pessoa;
   onAddItem: () => void;
   onRemoveItem: (itemId: string) => void;
   onRemovePessoa: () => void;
+  onUpdateQtd?: (itemId: string, quantidade: number) => void;
 }
 
 const formatCurrency = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-const PessoaCard = ({ pessoa, onAddItem, onRemoveItem, onRemovePessoa }: Props) => {
+const PessoaCard = ({ pessoa, onAddItem, onRemoveItem, onRemovePessoa, onUpdateQtd }: Props) => {
   const total = totalPessoa(pessoa);
 
   return (
@@ -43,15 +44,33 @@ const PessoaCard = ({ pessoa, onAddItem, onRemoveItem, onRemovePessoa }: Props) 
           {pessoa.itens.map(item => (
             <div key={item.id} className="flex items-center gap-2 text-sm bg-muted/50 rounded-lg px-3 py-1.5">
               <span className="flex-1 truncate">{item.nome}</span>
-              <span className="text-muted-foreground font-medium shrink-0">
-                {formatCurrency(item.valor)}
+              {/* Quantity controls */}
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  onClick={() => {
+                    if (item.quantidade <= 1) {
+                      onRemoveItem(item.id);
+                    } else {
+                      onUpdateQtd?.(item.id, item.quantidade - 1);
+                    }
+                  }}
+                  className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+                >
+                  {item.quantidade <= 1 ? <X className="h-3 w-3" /> : <Minus className="h-3 w-3" />}
+                </button>
+                <span className="w-6 text-center font-display font-bold text-xs">
+                  {item.quantidade}
+                </span>
+                <button
+                  onClick={() => onUpdateQtd?.(item.id, item.quantidade + 1)}
+                  className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors"
+                >
+                  <Plus className="h-3 w-3" />
+                </button>
+              </div>
+              <span className="text-muted-foreground font-medium shrink-0 min-w-[60px] text-right">
+                {formatCurrency(item.valor * item.quantidade)}
               </span>
-              <button
-                onClick={() => onRemoveItem(item.id)}
-                className="text-muted-foreground hover:text-destructive transition-colors"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
             </div>
           ))}
         </div>

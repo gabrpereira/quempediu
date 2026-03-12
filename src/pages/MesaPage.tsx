@@ -31,7 +31,7 @@ const CopyButton = ({ text }: { text: string }) => {
 const MesaPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { mesa, isLoading, addPessoa, removePessoa, addItem, removeItem } = useMesa(id);
+  const { mesa, isLoading, addPessoa, removePessoa, addItem, removeItem, updateItemQtd } = useMesa(id);
 
   const [showAddPessoa, setShowAddPessoa] = useState(false);
   const [addItemPessoaId, setAddItemPessoaId] = useState<string | null>(null);
@@ -128,6 +128,7 @@ const MesaPage = () => {
                 onAddItem={() => setAddItemPessoaId(pessoa.id)}
                 onRemoveItem={(itemId) => removeItem(itemId)}
                 onRemovePessoa={() => removePessoa(pessoa.id)}
+                onUpdateQtd={(itemId, qtd) => updateItemQtd(itemId, qtd)}
               />
             ))}
           </div>

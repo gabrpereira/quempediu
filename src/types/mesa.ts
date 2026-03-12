@@ -2,6 +2,7 @@ export interface Item {
   id: string;
   nome: string;
   valor: number;
+  quantidade: number;
   pessoa_id: string;
 }
 
@@ -46,7 +47,7 @@ export function gerarCodigo(): string {
 }
 
 export function totalPessoa(pessoa: Pessoa): number {
-  return pessoa.itens.reduce((acc, item) => acc + item.valor, 0);
+  return pessoa.itens.reduce((acc, item) => acc + item.valor * item.quantidade, 0);
 }
 
 export function totalMesa(mesa: Mesa): number {
