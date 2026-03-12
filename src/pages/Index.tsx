@@ -226,6 +226,7 @@ const Index = () => {
             </DialogDescription>
           </DialogHeader>
           <div className="py-4">
+            <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium mb-2">Código da mesa:</p>
             <div className="bg-muted rounded-2xl p-6 inline-block">
               <p className="font-mono text-4xl font-bold tracking-[0.4em] text-primary">
                 {showCodigo}
