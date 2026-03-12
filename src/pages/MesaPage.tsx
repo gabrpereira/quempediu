@@ -146,7 +146,7 @@ const MesaPage = () => {
             {mesa.emoji}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2">
               <h1 className="font-display font-black text-lg text-foreground leading-tight truncate">{mesa.nome}</h1>
               <div className="flex items-center gap-1.5 shrink-0">
                 <span className="font-mono text-xs font-bold tracking-[0.15em] text-primary">{mesa.codigo}</span>
