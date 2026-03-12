@@ -80,7 +80,7 @@ const Index = () => {
       <Header />
 
       {/* Hero */}
-      <div className="bg-primary px-6 pt-8 pb-12 text-center">
+      <div className="bg-background px-6 pt-8 pb-12 text-center">
         <div className="animate-float inline-block mb-4">
           <Logo size={64} />
         </div>
