@@ -46,6 +46,7 @@ const MesaPage = () => {
 
   const [addItemPessoaId, setAddItemPessoaId] = useState<string | null>(null);
   const [codigoInput, setCodigoInput] = useState('');
+  const [showJaSentado, setShowJaSentado] = useState(false);
 
   if (isLoading) {
     return (
