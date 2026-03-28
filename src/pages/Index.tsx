@@ -40,6 +40,7 @@ const Index = () => {
   const [codigoInput, setCodigoInput] = useState('');
   const [copiado, setCopiado] = useState(false);
   const [criando, setCriando] = useState(false);
+  const [mesaParaExcluir, setMesaParaExcluir] = useState<{ id: string; nome: string } | null>(null);
 
   const handleCriar = async (e: React.FormEvent) => {
     e.preventDefault();
