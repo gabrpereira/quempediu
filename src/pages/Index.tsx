@@ -165,7 +165,7 @@ const Index = () => {
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                    onClick={e => { e.stopPropagation(); removerMesa(mesa.id); }}
+                    onClick={e => { e.stopPropagation(); setMesaParaExcluir({ id: mesa.id, nome: mesa.nome }); }}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
