@@ -10,6 +10,15 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { UserPlus, Copy, Check, Share2, Loader2, Lock } from 'lucide-react';
 import { toast } from 'sonner';
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogAction,
+} from '@/components/ui/alert-dialog';
 
 const formatCurrency = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -37,6 +46,7 @@ const MesaPage = () => {
 
   const [addItemPessoaId, setAddItemPessoaId] = useState<string | null>(null);
   const [codigoInput, setCodigoInput] = useState('');
+  const [showJaSentado, setShowJaSentado] = useState(false);
 
   if (isLoading) {
     return (
@@ -121,6 +131,10 @@ const MesaPage = () => {
 
   const handleEntrarNaMesa = () => {
     if (!user) return;
+    if (minhaPessoa) {
+      setShowJaSentado(true);
+      return;
+    }
     const nome = profile?.display_name || user.email?.split('@')[0] || 'Anônimo';
     const emojiIdx = mesa.pessoas.length % EMOJIS_PESSOA.length;
     const corIdx = mesa.pessoas.length % CORES_AVATAR.length;
@@ -219,6 +233,23 @@ const MesaPage = () => {
           pessoaNome={pessoaParaItem.nome}
         />
       )}
+
+      {/* Modal já sentado */}
+      <AlertDialog open={showJaSentado} onOpenChange={setShowJaSentado}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display">Você já está na mesa! 😄</AlertDialogTitle>
+            <AlertDialogDescription>
+              Você já está sentado nesta mesa. Não é necessário entrar novamente.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction className="font-display font-bold" onClick={() => setShowJaSentado(false)}>
+              Entendi
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
