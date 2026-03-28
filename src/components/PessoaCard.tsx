@@ -201,6 +201,27 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Confirmação para confirmar pagamento */}
+      <AlertDialog open={confirmPago} onOpenChange={setConfirmPago}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display">Confirmar pagamento?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Tem certeza que deseja marcar <strong>{pessoa.nome}</strong> como pago? O total é <strong>{formatCurrency(total)}</strong>.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="font-display">Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-green-600 text-white hover:bg-green-700 font-display font-bold"
+              onClick={() => { onTogglePago?.(); setConfirmPago(false); }}
+            >
+              Confirmar
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 };
