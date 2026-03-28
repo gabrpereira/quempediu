@@ -254,6 +254,30 @@ const Index = () => {
           </Button>
         </DialogContent>
       </Dialog>
+
+      {/* Dialog confirmação excluir mesa */}
+      <AlertDialog open={!!mesaParaExcluir} onOpenChange={(open) => !open && setMesaParaExcluir(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display">Excluir mesa?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Tem certeza que deseja excluir a mesa <strong>{mesaParaExcluir?.nome}</strong>? Essa ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="font-display">Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-display font-bold"
+              onClick={() => {
+                if (mesaParaExcluir) removerMesa(mesaParaExcluir.id);
+                setMesaParaExcluir(null);
+              }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
