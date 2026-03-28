@@ -147,8 +147,8 @@ const Index = () => {
                   {mesa.emoji}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="font-display font-bold truncate">{mesa.nome}</p>
+                  <p className="font-display font-bold truncate">{mesa.nome}</p>
+                  <div className="flex items-center gap-2 mt-0.5">
                     <span className="text-[10px] font-mono bg-muted px-1.5 py-0.5 rounded text-muted-foreground tracking-wider shrink-0">
                       {mesa.codigo}
                     </span>
