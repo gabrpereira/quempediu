@@ -233,6 +233,23 @@ const MesaPage = () => {
           pessoaNome={pessoaParaItem.nome}
         />
       )}
+
+      {/* Modal já sentado */}
+      <AlertDialog open={showJaSentado} onOpenChange={setShowJaSentado}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display">Você já está na mesa! 😄</AlertDialogTitle>
+            <AlertDialogDescription>
+              Você já está sentado nesta mesa. Não é necessário entrar novamente.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction className="font-display font-bold" onClick={() => setShowJaSentado(false)}>
+              Entendi
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
