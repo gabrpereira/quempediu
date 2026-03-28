@@ -150,9 +150,8 @@ const MesaPage = () => {
             <p className="text-muted-foreground text-xs">
               {mesa.pessoas.length} {mesa.pessoas.length === 1 ? 'pessoa' : 'pessoas'}
             </p>
-            <div className="flex items-center gap-1.5 mt-1">
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Código:</span>
-              <span className="font-mono text-xs font-bold tracking-[0.15em] text-primary">{mesa.codigo}</span>
+            <div className="flex items-center gap-2 mt-1.5">
+              <span className="font-mono text-sm font-bold tracking-[0.2em] text-primary bg-primary/10 px-2 py-0.5 rounded-md">{mesa.codigo}</span>
               <CopyButton text={mesa.codigo} />
             </div>
           </div>
