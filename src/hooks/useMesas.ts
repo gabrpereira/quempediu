@@ -203,7 +203,24 @@ export function useMesa(id: string | undefined) {
       const { error } = await supabase.from('itens').delete().eq('id', itemId);
       if (error) throw error;
     },
-    onSuccess: () => {
+    onMutate: async (itemId: string) => {
+      await queryClient.cancelQueries({ queryKey: ['mesa', id] });
+      const prev = queryClient.getQueryData<Mesa>(['mesa', id]);
+      if (prev) {
+        queryClient.setQueryData<Mesa>(['mesa', id], {
+          ...prev,
+          pessoas: prev.pessoas.map(p => ({
+            ...p,
+            itens: p.itens.filter(i => i.id !== itemId),
+          })),
+        });
+      }
+      return { prev };
+    },
+    onError: (_err, _vars, context) => {
+      if (context?.prev) queryClient.setQueryData(['mesa', id], context.prev);
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['mesa', id] });
       queryClient.invalidateQueries({ queryKey: ['mesas'] });
     },
