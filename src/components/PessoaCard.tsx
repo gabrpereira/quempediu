@@ -212,7 +212,7 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="font-display">Cancelar</AlertDialogCancel>
+            <AlertDialogCancel className="font-display border-border hover:bg-muted hover:text-foreground">Cancelar</AlertDialogCancel>
             <AlertDialogAction
               className="bg-green-600 text-white hover:bg-green-700 font-display font-bold"
               onClick={() => { onTogglePago?.(); setConfirmPago(false); }}
