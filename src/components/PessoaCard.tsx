@@ -116,19 +116,45 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
         )}
 
         {canEdit ? (
-          <Button
-            variant="outline"
-            size="sm"
-            className="w-full text-xs font-medium border-dashed"
-            onClick={onAddItem}
-          >
-            <Plus className="h-3.5 w-3.5 mr-1" />
-            Adicionar item
-          </Button>
+          <div className="space-y-2">
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full text-xs font-medium border-dashed"
+              onClick={onAddItem}
+            >
+              <Plus className="h-3.5 w-3.5 mr-1" />
+              Adicionar item
+            </Button>
+            {(canEdit || isCreator) && (
+              <Button
+                variant="outline"
+                size="sm"
+                className={`w-full text-xs font-medium border-dashed ${pessoa.pago ? 'border-green-500 bg-green-500/10 text-green-600 hover:bg-green-500/20 hover:text-green-700' : 'border-green-500/50 text-green-600 hover:bg-green-500/10 hover:text-green-700'}`}
+                onClick={onTogglePago}
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
+                {pessoa.pago ? 'Pago ✓' : 'Confirmar pagamento'}
+              </Button>
+            )}
+          </div>
         ) : (
-          <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground py-1">
-            <Lock className="h-3 w-3" />
-            <span>Só visualização</span>
+          <div className="space-y-2">
+            <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground py-1">
+              <Lock className="h-3 w-3" />
+              <span>Só visualização</span>
+            </div>
+            {isCreator && (
+              <Button
+                variant="outline"
+                size="sm"
+                className={`w-full text-xs font-medium border-dashed ${pessoa.pago ? 'border-green-500 bg-green-500/10 text-green-600 hover:bg-green-500/20 hover:text-green-700' : 'border-green-500/50 text-green-600 hover:bg-green-500/10 hover:text-green-700'}`}
+                onClick={onTogglePago}
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
+                {pessoa.pago ? 'Pago ✓' : 'Confirmar pagamento'}
+              </Button>
+            )}
           </div>
         )}
       </div>
