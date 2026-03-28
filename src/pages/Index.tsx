@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMesas } from '@/hooks/useMesas';
+import { useAuth } from '@/contexts/AuthContext';
 import { totalMesa } from '@/types/mesa';
 import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
