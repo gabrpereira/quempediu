@@ -42,6 +42,8 @@ const Index = () => {
   const [copiado, setCopiado] = useState(false);
   const [criando, setCriando] = useState(false);
   const [mesaParaExcluir, setMesaParaExcluir] = useState<{ id: string; nome: string } | null>(null);
+  const [showJaSentado, setShowJaSentado] = useState<{ id: string; nome: string } | null>(null);
+  const { user } = useAuth();
 
   const handleCriar = async (e: React.FormEvent) => {
     e.preventDefault();
