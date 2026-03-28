@@ -33,7 +33,7 @@ const Header = ({ title }: { title?: string }) => {
         <div className="font-display font-black text-primary-foreground leading-none">
           <span>quem</span>{' '}
           <span>pediu</span>
-          <span className="text-accent">?</span>
+          <span className="text-verde">?</span>
         </div>
       </div>
       {/* Right menu */}
