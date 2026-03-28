@@ -150,7 +150,7 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
                 variant="outline"
                 size="sm"
                 className={`w-full text-xs font-medium border-dashed ${pessoa.pago ? 'border-green-500 bg-green-500/10 text-green-600 hover:bg-green-500/20 hover:text-green-700' : 'border-green-500/50 text-green-600 hover:bg-green-500/10 hover:text-green-700'}`}
-                onClick={onTogglePago}
+                onClick={() => pessoa.pago ? onTogglePago?.() : setConfirmPago(true)}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
                 {pessoa.pago ? 'Pago ✓' : 'Confirmar pagamento'}
