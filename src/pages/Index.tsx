@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMesas } from '@/hooks/useMesas';
+import { useAuth } from '@/contexts/AuthContext';
 import { totalMesa } from '@/types/mesa';
 import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
@@ -41,6 +42,8 @@ const Index = () => {
   const [copiado, setCopiado] = useState(false);
   const [criando, setCriando] = useState(false);
   const [mesaParaExcluir, setMesaParaExcluir] = useState<{ id: string; nome: string } | null>(null);
+  const [showJaSentado, setShowJaSentado] = useState<{ id: string; nome: string } | null>(null);
+  const { user } = useAuth();
 
   const handleCriar = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,7 +68,12 @@ const Index = () => {
     if (mesa) {
       setCodigoInput('');
       setShowEntrar(false);
-      navigate(`/mesa/${mesa.id}`);
+      const jaSentado = mesa.pessoas.some(p => p.user_id === user?.id);
+      if (jaSentado) {
+        setShowJaSentado({ id: mesa.id, nome: mesa.nome });
+      } else {
+        navigate(`/mesa/${mesa.id}`);
+      }
     } else {
       toast.error('Mesa não encontrada', { description: 'Verifique o código e tente novamente.' });
     }
@@ -279,6 +287,30 @@ const Index = () => {
               }}
             >
               Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* Modal já sentado */}
+      <AlertDialog open={!!showJaSentado} onOpenChange={(open) => !open && setShowJaSentado(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display">Você já está na mesa! 😄</AlertDialogTitle>
+            <AlertDialogDescription>
+              Você já está sentado na mesa <strong>{showJaSentado?.nome}</strong>. Deseja ir para ela?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="font-display">Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="font-display font-bold"
+              onClick={() => {
+                if (showJaSentado) navigate(`/mesa/${showJaSentado.id}`);
+                setShowJaSentado(null);
+              }}
+            >
+              Ir para a mesa
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
