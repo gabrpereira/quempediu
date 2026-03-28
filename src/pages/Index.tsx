@@ -75,7 +75,12 @@ const Index = () => {
     await navigator.clipboard.writeText(codigo);
     setCopiado(true);
     toast.success('Código copiado!');
-    setTimeout(() => setCopiado(false), 2000);
+    setTimeout(async () => {
+      setCopiado(false);
+      const mesa = await buscarPorCodigo(codigo);
+      setShowCodigo(null);
+      if (mesa) navigate(`/mesa/${mesa.id}`);
+    }, 2000);
   };
 
   const handleFecharCodigo = async () => {
