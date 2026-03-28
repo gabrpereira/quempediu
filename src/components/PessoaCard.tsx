@@ -31,6 +31,7 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
   const total = totalPessoa(pessoa);
   const [confirmRemovePessoa, setConfirmRemovePessoa] = useState(false);
   const [confirmRemoveItem, setConfirmRemoveItem] = useState<{ id: string; nome: string } | null>(null);
+  const [confirmPago, setConfirmPago] = useState(false);
 
   return (
     <>
