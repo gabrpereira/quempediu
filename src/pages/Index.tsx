@@ -291,6 +291,30 @@ const Index = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Modal já sentado */}
+      <AlertDialog open={!!showJaSentado} onOpenChange={(open) => !open && setShowJaSentado(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display">Você já está na mesa! 😄</AlertDialogTitle>
+            <AlertDialogDescription>
+              Você já está sentado na mesa <strong>{showJaSentado?.nome}</strong>. Deseja ir para ela?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="font-display">Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="font-display font-bold"
+              onClick={() => {
+                if (showJaSentado) navigate(`/mesa/${showJaSentado.id}`);
+                setShowJaSentado(null);
+              }}
+            >
+              Ir para a mesa
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
