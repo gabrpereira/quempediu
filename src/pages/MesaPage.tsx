@@ -146,20 +146,14 @@ const MesaPage = () => {
             {mesa.emoji}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <h1 className="font-display font-black text-lg text-foreground leading-tight truncate">{mesa.nome}</h1>
-                <p className="text-muted-foreground text-xs">
-                  {mesa.pessoas.length} {mesa.pessoas.length === 1 ? 'pessoa' : 'pessoas'}
-                </p>
-              </div>
-              <div className="flex flex-col items-end shrink-0">
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Código da mesa:</span>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-xs font-bold tracking-[0.15em] text-primary">{mesa.codigo}</span>
-                  <CopyButton text={mesa.codigo} />
-                </div>
-              </div>
+            <h1 className="font-display font-black text-lg text-foreground leading-tight truncate">{mesa.nome}</h1>
+            <p className="text-muted-foreground text-xs">
+              {mesa.pessoas.length} {mesa.pessoas.length === 1 ? 'pessoa' : 'pessoas'}
+            </p>
+            <div className="flex items-center gap-1.5 mt-1">
+              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Código:</span>
+              <span className="font-mono text-xs font-bold tracking-[0.15em] text-primary">{mesa.codigo}</span>
+              <CopyButton text={mesa.codigo} />
             </div>
           </div>
         </div>
