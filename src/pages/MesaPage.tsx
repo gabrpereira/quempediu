@@ -131,6 +131,10 @@ const MesaPage = () => {
 
   const handleEntrarNaMesa = () => {
     if (!user) return;
+    if (minhaPessoa) {
+      setShowJaSentado(true);
+      return;
+    }
     const nome = profile?.display_name || user.email?.split('@')[0] || 'Anônimo';
     const emojiIdx = mesa.pessoas.length % EMOJIS_PESSOA.length;
     const corIdx = mesa.pessoas.length % CORES_AVATAR.length;
