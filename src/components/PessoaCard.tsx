@@ -31,6 +31,7 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
   const total = totalPessoa(pessoa);
   const [confirmRemovePessoa, setConfirmRemovePessoa] = useState(false);
   const [confirmRemoveItem, setConfirmRemoveItem] = useState<{ id: string; nome: string } | null>(null);
+  const [confirmPago, setConfirmPago] = useState(false);
 
   return (
     <>
@@ -131,7 +132,7 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
                 variant="outline"
                 size="sm"
                 className={`w-full text-xs font-medium border-dashed ${pessoa.pago ? 'border-green-500 bg-green-500/10 text-green-600 hover:bg-green-500/20 hover:text-green-700' : 'border-green-500/50 text-green-600 hover:bg-green-500/10 hover:text-green-700'}`}
-                onClick={onTogglePago}
+                onClick={() => pessoa.pago ? onTogglePago?.() : setConfirmPago(true)}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
                 {pessoa.pago ? 'Pago ✓' : 'Confirmar pagamento'}
@@ -149,7 +150,7 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
                 variant="outline"
                 size="sm"
                 className={`w-full text-xs font-medium border-dashed ${pessoa.pago ? 'border-green-500 bg-green-500/10 text-green-600 hover:bg-green-500/20 hover:text-green-700' : 'border-green-500/50 text-green-600 hover:bg-green-500/10 hover:text-green-700'}`}
-                onClick={onTogglePago}
+                onClick={() => pessoa.pago ? onTogglePago?.() : setConfirmPago(true)}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
                 {pessoa.pago ? 'Pago ✓' : 'Confirmar pagamento'}
@@ -196,6 +197,27 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
               onClick={() => { if (confirmRemoveItem) onRemoveItem(confirmRemoveItem.id); setConfirmRemoveItem(null); }}
             >
               Remover
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* Confirmação para confirmar pagamento */}
+      <AlertDialog open={confirmPago} onOpenChange={setConfirmPago}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display">Confirmar pagamento?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Tem certeza que deseja marcar <strong>{pessoa.nome}</strong> como pago? O total é <strong>{formatCurrency(total)}</strong>.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="font-display">Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-green-600 text-white hover:bg-green-700 font-display font-bold"
+              onClick={() => { onTogglePago?.(); setConfirmPago(false); }}
+            >
+              Confirmar
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
