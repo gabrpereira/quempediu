@@ -50,8 +50,12 @@ const AddItemDialog = ({ open, onClose, onAdd, pessoaNome }: Props) => {
               placeholder="0,00"
               type="text"
               inputMode="decimal"
+              pattern="[0-9]*[,.]?[0-9]*"
               value={valor}
-              onChange={e => setValor(e.target.value)}
+              onChange={e => {
+                const v = e.target.value.replace(/[^0-9.,]/g, '');
+                setValor(v);
+              }}
             />
           </div>
           <DialogFooter>
