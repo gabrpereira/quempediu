@@ -68,7 +68,12 @@ const Index = () => {
     if (mesa) {
       setCodigoInput('');
       setShowEntrar(false);
-      navigate(`/mesa/${mesa.id}`);
+      const jaSentado = mesa.pessoas.some(p => p.user_id === user?.id);
+      if (jaSentado) {
+        setShowJaSentado({ id: mesa.id, nome: mesa.nome });
+      } else {
+        navigate(`/mesa/${mesa.id}`);
+      }
     } else {
       toast.error('Mesa não encontrada', { description: 'Verifique o código e tente novamente.' });
     }
