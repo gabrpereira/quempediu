@@ -116,7 +116,7 @@ const Index = () => {
             className="font-display font-bold text-base px-6 h-12 rounded-2xl border-2"
           >
             <LogIn className="h-5 w-5 mr-2" />
-            Entrar
+            Sentar na Mesa
           </Button>
         </div>
       </div>
