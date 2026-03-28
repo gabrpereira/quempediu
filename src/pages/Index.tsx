@@ -102,7 +102,7 @@ const Index = () => {
         <p className="text-muted-foreground text-sm max-w-xs mx-auto">
           Sem rolo na hora de fechar a conta. Comanda organizada, amizade preservada.
         </p>
-        <div className="flex gap-3 justify-center mt-6">
+        <div className="flex flex-col gap-3 items-center mt-6 max-w-xs mx-auto">
           <Button
             onClick={() => setShowDialog(true)}
             className="font-display font-bold text-base px-6 h-12 rounded-2xl shadow-lg"
