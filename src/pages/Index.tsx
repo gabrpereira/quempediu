@@ -16,6 +16,16 @@ import {
   DialogDescription,
   DialogFooter,
 } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+} from '@/components/ui/alert-dialog';
 
 const formatCurrency = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -30,6 +40,7 @@ const Index = () => {
   const [codigoInput, setCodigoInput] = useState('');
   const [copiado, setCopiado] = useState(false);
   const [criando, setCriando] = useState(false);
+  const [mesaParaExcluir, setMesaParaExcluir] = useState<{ id: string; nome: string } | null>(null);
 
   const handleCriar = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -154,7 +165,7 @@ const Index = () => {
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                    onClick={e => { e.stopPropagation(); removerMesa(mesa.id); }}
+                    onClick={e => { e.stopPropagation(); setMesaParaExcluir({ id: mesa.id, nome: mesa.nome }); }}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -243,6 +254,30 @@ const Index = () => {
           </Button>
         </DialogContent>
       </Dialog>
+
+      {/* Dialog confirmação excluir mesa */}
+      <AlertDialog open={!!mesaParaExcluir} onOpenChange={(open) => !open && setMesaParaExcluir(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display">Excluir mesa?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Tem certeza que deseja excluir a mesa <strong>{mesaParaExcluir?.nome}</strong>? Essa ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="font-display">Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-display font-bold"
+              onClick={() => {
+                if (mesaParaExcluir) removerMesa(mesaParaExcluir.id);
+                setMesaParaExcluir(null);
+              }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
