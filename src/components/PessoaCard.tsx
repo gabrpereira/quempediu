@@ -57,14 +57,8 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
             <span className="text-[9px] bg-green-500/10 text-green-600 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Pago ✓</span>
           )}
 
-          {(canEdit || isCreator) && (
-            <button
-              onClick={onTogglePago}
-              className={`h-7 w-7 rounded-full flex items-center justify-center transition-colors ${pessoa.pago ? 'bg-green-500/10 text-green-600 hover:bg-green-500/20' : 'bg-muted text-muted-foreground hover:bg-green-500/10 hover:text-green-600'}`}
-              title={pessoa.pago ? 'Marcar como não pago' : 'Marcar como pago'}
-            >
-              <CheckCircle2 className="h-4 w-4" />
-            </button>
+          {(canEdit || isCreator) && !pessoa.pago && (
+            <span></span>
           )}
           {canEdit && (
             <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-destructive" onClick={() => setConfirmRemovePessoa(true)}>
@@ -122,19 +116,45 @@ const PessoaCard = ({ pessoa, canEdit, isCreator, onAddItem, onRemoveItem, onRem
         )}
 
         {canEdit ? (
-          <Button
-            variant="outline"
-            size="sm"
-            className="w-full text-xs font-medium border-dashed"
-            onClick={onAddItem}
-          >
-            <Plus className="h-3.5 w-3.5 mr-1" />
-            Adicionar item
-          </Button>
+          <div className="space-y-2">
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full text-xs font-medium border-dashed"
+              onClick={onAddItem}
+            >
+              <Plus className="h-3.5 w-3.5 mr-1" />
+              Adicionar item
+            </Button>
+            {(canEdit || isCreator) && (
+              <Button
+                variant="outline"
+                size="sm"
+                className={`w-full text-xs font-medium border-dashed ${pessoa.pago ? 'border-green-500 bg-green-500/10 text-green-600 hover:bg-green-500/20 hover:text-green-700' : 'border-green-500/50 text-green-600 hover:bg-green-500/10 hover:text-green-700'}`}
+                onClick={onTogglePago}
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
+                {pessoa.pago ? 'Pago ✓' : 'Confirmar pagamento'}
+              </Button>
+            )}
+          </div>
         ) : (
-          <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground py-1">
-            <Lock className="h-3 w-3" />
-            <span>Só visualização</span>
+          <div className="space-y-2">
+            <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground py-1">
+              <Lock className="h-3 w-3" />
+              <span>Só visualização</span>
+            </div>
+            {isCreator && (
+              <Button
+                variant="outline"
+                size="sm"
+                className={`w-full text-xs font-medium border-dashed ${pessoa.pago ? 'border-green-500 bg-green-500/10 text-green-600 hover:bg-green-500/20 hover:text-green-700' : 'border-green-500/50 text-green-600 hover:bg-green-500/10 hover:text-green-700'}`}
+                onClick={onTogglePago}
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
+                {pessoa.pago ? 'Pago ✓' : 'Confirmar pagamento'}
+              </Button>
+            )}
           </div>
         )}
       </div>
