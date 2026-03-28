@@ -248,7 +248,24 @@ export function useMesa(id: string | undefined) {
         .eq('id', itemId);
       if (error) throw error;
     },
-    onSuccess: () => {
+    onMutate: async ({ itemId, quantidade }) => {
+      await queryClient.cancelQueries({ queryKey: ['mesa', id] });
+      const prev = queryClient.getQueryData<Mesa>(['mesa', id]);
+      if (prev) {
+        queryClient.setQueryData<Mesa>(['mesa', id], {
+          ...prev,
+          pessoas: prev.pessoas.map(p => ({
+            ...p,
+            itens: p.itens.map(i => i.id === itemId ? { ...i, quantidade } : i),
+          })),
+        });
+      }
+      return { prev };
+    },
+    onError: (_err, _vars, context) => {
+      if (context?.prev) queryClient.setQueryData(['mesa', id], context.prev);
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['mesa', id] });
       queryClient.invalidateQueries({ queryKey: ['mesas'] });
     },
