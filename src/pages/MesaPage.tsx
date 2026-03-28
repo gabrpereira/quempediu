@@ -156,18 +156,18 @@ const MesaPage = () => {
       {/* Mesa info bar */}
       <div className="bg-background border-b border-border px-4 py-4 space-y-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-primary/20 flex items-center justify-center text-2xl">
+          <div className="w-11 h-11 rounded-xl bg-primary/20 flex items-center justify-center text-2xl shrink-0">
             {mesa.emoji}
           </div>
           <div className="flex-1 min-w-0">
-            <h1 className="font-display font-black text-lg text-foreground leading-tight truncate">{mesa.nome}</h1>
+            <h1 className="font-display font-black text-base text-foreground leading-tight truncate">{mesa.nome}</h1>
             <p className="text-muted-foreground text-xs">
               {mesa.pessoas.length} {mesa.pessoas.length === 1 ? 'pessoa' : 'pessoas'}
             </p>
-            <div className="flex items-center gap-2 mt-1.5">
-              <span className="font-mono text-sm font-bold tracking-[0.2em] text-primary bg-primary/10 px-2 py-0.5 rounded-md">{mesa.codigo}</span>
-              <CopyButton text={mesa.codigo} />
-            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0 mr-1">
+            <span className="font-mono text-sm font-bold tracking-[0.2em] text-primary bg-primary/10 px-2 py-0.5 rounded-md">{mesa.codigo}</span>
+            <CopyButton text={mesa.codigo} />
           </div>
         </div>
         {!minhaPessoa && (
