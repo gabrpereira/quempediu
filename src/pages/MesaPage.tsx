@@ -190,11 +190,11 @@ const MesaPage = () => {
             <p className="text-sm">Clique em "Entrar" para se adicionar!</p>
           </div>
         ) : (
-          <div className="space-y-3 max-w-lg mx-auto">
-            <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium">
+          <div className="max-w-6xl mx-auto">
+            <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium mb-4">
               O que cada um pediu
             </p>
-            {mesa.pessoas.map(pessoa => {
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
               const canEdit = isOwner(pessoa.user_id);
               return (
                 <PessoaCard
