@@ -195,6 +195,7 @@ const MesaPage = () => {
               O que cada um pediu
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+              {mesa.pessoas.map(pessoa => {
               const canEdit = isOwner(pessoa.user_id);
               return (
                 <PessoaCard
