@@ -146,11 +146,11 @@ const Index = () => {
             <p className="text-sm">Crie uma mesa para começar a dividir a conta!</p>
           </div>
         ) : (
-          <div className="space-y-3 max-w-lg mx-auto">
-            <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium mb-2">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium mb-4">
               Mesas abertas
             </p>
-            {mesas.map(mesa => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div
                 key={mesa.id}
                 className="bg-card rounded-2xl p-4 shadow-sm border border-border flex items-center gap-3 cursor-pointer hover:shadow-md transition-all active:scale-[0.98]"
