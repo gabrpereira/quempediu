@@ -1,11 +1,11 @@
-const Logo = ({ size = 40, variant = 'default' }: { size?: number; variant?: 'default' | 'light' }) => {
+const Logo = ({ size = 40, variant = 'default', className }: { size?: number; variant?: 'default' | 'light', className?: string }) => {
   const mainFill = variant === 'light' ? 'white' : 'hsl(22, 100%, 50%)';
   const handleDark = variant === 'light' ? 'hsl(0, 0%, 85%)' : 'hsl(22, 80%, 35%)';
   const handleLight = variant === 'light' ? 'hsl(0, 0%, 95%)' : 'hsl(22, 100%, 63%)';
   const lineFill = variant === 'light' ? 'hsl(22, 100%, 50%)' : 'white';
 
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <rect x="18" y="14" width="64" height="76" rx="10" fill={mainFill} />
       <rect x="36" y="8" width="28" height="16" rx="8" fill={handleDark} />
       <rect x="40" y="10" width="20" height="12" rx="6" fill={handleLight} />
