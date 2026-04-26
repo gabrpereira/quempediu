@@ -26,7 +26,7 @@ const LoginPage = () => {
         <span className="text-primary">quem</span> pediu<span className="text-verde">?</span>
       </h1>
       <p className="text-muted-foreground text-sm text-center mb-10 max-w-xs">
-        Cada um paga só o que pediu. Sem rolo na hora de fechar a conta.
+        Cada um paga<br />só o que pediu.
       </p>
 
       <Button
