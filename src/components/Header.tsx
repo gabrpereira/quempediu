@@ -71,6 +71,7 @@ const Header = ({ title }: { title?: string }) => {
           </DropdownMenu>
         )}
       </div>
+      </div>
     </header>
   );
 };
