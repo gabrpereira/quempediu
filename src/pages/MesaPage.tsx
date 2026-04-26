@@ -218,11 +218,18 @@ const MesaPage = () => {
 
       {/* Total bar */}
       {mesa.pessoas.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 bg-primary rounded-t-2xl px-5 py-4 flex items-center justify-between shadow-xl shadow-primary/20">
-          <p className="text-primary-foreground/70 text-sm">Total da mesa</p>
-          <p className="font-display font-black text-xl text-primary-foreground">
-            {formatCurrency(total)}
-          </p>
+        <div className="fixed bottom-0 left-0 right-0 bg-primary/95 backdrop-blur-sm rounded-t-3xl px-6 py-5 shadow-2xl md:bottom-6 md:left-1/2 md:-translate-x-1/2 md:w-[400px] md:rounded-3xl border-t border-white/10">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-white/60 text-xs uppercase tracking-widest font-bold">Total da mesa</p>
+              <p className="font-display font-black text-2xl text-white">
+                {formatCurrency(total)}
+              </p>
+            </div>
+            <Button variant="secondary" className="font-display font-bold rounded-xl h-12 px-6 shadow-lg shadow-black/10">
+              Fechar Conta
+            </Button>
+          </div>
         </div>
       )}
 
