@@ -104,18 +104,18 @@ const Index = () => {
       <Header />
 
       {/* Hero */}
-      <div className="bg-background px-6 pt-8 pb-12 text-center">
-        <div className="animate-float inline-block mb-4">
-          <Logo size={64} />
+      <div className="bg-background px-6 pt-8 pb-12 text-center md:pt-16 md:pb-20">
+        <div className="animate-float inline-block mb-4 md:mb-6">
+          <Logo size={64} className="md:w-24 md:h-24" />
         </div>
-        <h1 className="font-display font-black text-2xl text-foreground leading-tight tracking-tight mb-2">
-          <span>Cada um</span> paga<br />
-          só o que <span className="text-primary">pediu</span>.
+        <h1 className="font-display font-black text-2xl text-foreground leading-tight tracking-tight mb-2 md:text-5xl md:mb-4">
+          <span>Cada um</span> paga<br className="md:hidden" />
+          <span className="hidden md:inline"> </span>só o que <span className="text-primary">pediu</span>.
         </h1>
-        <p className="text-muted-foreground text-sm max-w-xs mx-auto">
+        <p className="text-muted-foreground text-sm max-w-xs mx-auto md:text-lg md:max-w-md">
           Sem rolo na hora de fechar a conta. Comanda organizada, amizade preservada.
         </p>
-        <div className="flex flex-col gap-3 items-center mt-6 max-w-xs mx-auto">
+        <div className="flex flex-col gap-3 items-center mt-6 max-w-xs mx-auto md:flex-row md:max-w-none md:justify-center md:gap-4 md:mt-10">
           <Button
             onClick={() => setShowDialog(true)}
             className="font-display font-bold text-base px-6 h-12 rounded-2xl shadow-lg"
