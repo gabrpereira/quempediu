@@ -210,6 +210,7 @@ const MesaPage = () => {
                 />
               );
             })}
+            </div>
           </div>
         )}
       </div>
