@@ -18,7 +18,8 @@ const Header = ({ title }: { title?: string }) => {
   const { user, profile, signOut } = useAuth();
 
   return (
-    <header className="sticky top-0 z-50 bg-primary px-4 py-3 flex items-center shadow-lg">
+    <header className="sticky top-0 z-50 bg-primary shadow-lg">
+      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center">
       {/* Left spacer / back button */}
       <div className="w-10 flex items-center justify-start">
         {!isHome && (
