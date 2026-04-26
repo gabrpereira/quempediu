@@ -1,4 +1,4 @@
-const Logo = ({ size = 40, variant = 'default' }: { size?: number; variant?: 'default' | 'light' }) => {
+const Logo = ({ size = 40, variant = 'default', className }: { size?: number; variant?: 'default' | 'light', className?: string }) => {
   const mainFill = variant === 'light' ? 'white' : 'hsl(22, 100%, 50%)';
   const handleDark = variant === 'light' ? 'hsl(0, 0%, 85%)' : 'hsl(22, 80%, 35%)';
   const handleLight = variant === 'light' ? 'hsl(0, 0%, 95%)' : 'hsl(22, 100%, 63%)';
