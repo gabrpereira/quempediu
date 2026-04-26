@@ -108,9 +108,9 @@ const Index = () => {
         <div className="animate-float inline-block mb-4 md:mb-6">
           <Logo size={64} className="md:w-24 md:h-24" />
         </div>
-        <h1 className="font-display font-black text-3xl text-foreground leading-tight tracking-tight mb-2 md:text-5xl md:mb-4">
-          Cada um paga<br />
-          só o que <span className="text-primary">pediu</span>.
+        <h1 className="font-display font-black text-2xl text-foreground leading-tight tracking-tight mb-2 md:text-5xl md:mb-4">
+          Cada um paga<br className="hidden md:block" />
+          {" "}só o que <span className="text-primary">pediu</span>.
         </h1>
         <div className="flex flex-col gap-3 items-center mt-6 max-w-xs mx-auto md:flex-row md:max-w-none md:justify-center md:gap-4 md:mt-10">
           <Button
