@@ -151,6 +151,7 @@ const Index = () => {
               Mesas abertas
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {mesas.map(mesa => (
               <div
                 key={mesa.id}
                 className="bg-card rounded-2xl p-4 shadow-sm border border-border flex items-center gap-3 cursor-pointer hover:shadow-md transition-all active:scale-[0.98]"
