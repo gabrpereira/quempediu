@@ -22,7 +22,7 @@ const LoginPage = () => {
       <div className="animate-float mb-6">
         <Logo size={80} />
       </div>
-      <h1 className="font-display font-black text-4xl text-foreground leading-tight tracking-tight text-center mb-2">
+      <h1 className="font-display font-black text-3xl text-foreground leading-tight tracking-tight text-center mb-2 md:text-4xl">
         <span className="text-primary">quem</span> pediu<span className="text-verde">?</span>
       </h1>
       <p className="text-muted-foreground text-sm text-center mb-10 max-w-xs">
