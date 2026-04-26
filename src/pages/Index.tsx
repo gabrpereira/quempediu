@@ -113,7 +113,7 @@ const Index = () => {
           só o que <span className="text-primary">pediu</span>.
         </h1>
         <p className="text-muted-foreground text-sm max-w-xs mx-auto md:text-lg md:max-w-md">
-          Sem rolo na hora de fechar a conta. Comanda organizada, amizade preservada.
+          Sem rolo na hora de fechar a conta.
         </p>
         <div className="flex flex-col gap-3 items-center mt-6 max-w-xs mx-auto md:flex-row md:max-w-none md:justify-center md:gap-4 md:mt-10">
           <Button
